@@ -85,6 +85,7 @@ h2{font-size:13px;color:#8fa9b8;letter-spacing:1.3px;margin:0 0 10px 0}
 <div class="footer">家庭資訊控制中心 · iPad 2 版 · <span id="updated">等待更新</span></div>
 <script type="text/javascript">
 (function(){
+ window.onerror=function(message,source,line){var m=document.getElementById('message');if(m){m.innerHTML='程式執行錯誤：'+message+'（第 '+line+' 行）';}return false;};
  function pad(n){return n<10?'0'+n:n;}
  function nthSunday(y,m,n){var d=new Date(Date.UTC(y,m,1));var first=1+((7-d.getUTCDay())%7);return first+7*(n-1);}
  function lastSunday(y,m){var d=new Date(Date.UTC(y,m+1,0));return d.getUTCDate()-d.getUTCDay();}
@@ -131,7 +132,7 @@ h2{font-size:13px;color:#8fa9b8;letter-spacing:1.3px;margin:0 0 10px 0}
   if(code>=71&&code<=77)return '下雪';
   if(code>=80&&code<=82)return '驟雨';
   if(code>=95)return '雷暴';
-  目前天氣狀況';
+  return '目前天氣狀況';
  }
  function xhr(url,callback){
   var x=new XMLHttpRequest();
@@ -140,13 +141,13 @@ h2{font-size:13px;color:#8fa9b8;letter-spacing:1.3px;margin:0 0 10px 0}
   x.open('GET',url,true);x.timeout=15000;x.ontimeout=function(){callback(new Error('Timeout'));};x.send(null);
  }
  function loadWeather(){
-  var url='https://api.open-meteo.com/v1/forecast?latitude=51.5072&longitude=-0.1276&current_weather=true&daily=temperature_2m_max,temperature_2m_min&timezone=Europe%2FLondon&forecast_days=1';
+  var url='https://api.open-meteo.com/v1/forecast?latitude=51.5072&longitude=-0.1276&current=temperature_2m,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min&timezone=Europe%2FLondon&forecast_days=1';
   xhr(url,function(err,data){
    if(err){document.getElementById('weatherText').innerHTML='暫時未能取得天氣資料';return;}
    try{
-    var j=JSON.parse(data),c=j.current_weather,d=j.daily;
+    var j=JSON.parse(data),c=j.current,d=j.daily;
     document.getElementById('temperature').innerHTML=Math.round(c.temperature)+'°C';
-    document.getElementById('weatherText').innerHTML=weatherLabel(c.weathercode)+' · Wind '+Math.round(c.windspeed)+' km/h';
+    document.getElementById('weatherText').innerHTML=weatherLabel(c.weather_code)+' · 風速 '+Math.round(c.wind_speed_10m)+' 公里／小時';
     document.getElementById('weatherExtra').innerHTML='最高／最低：'+Math.round(d.temperature_2m_max[0])+'°／'+Math.round(d.temperature_2m_min[0])+'°';
    }catch(e){document.getElementById('weatherText').innerHTML='天氣資料暫時無法讀取';}
   });

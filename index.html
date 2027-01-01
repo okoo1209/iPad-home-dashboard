@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="資訊中心">
-<title>家庭資訊中心 v1.6.4</title>
+<title>家庭資訊中心 v1.6.5</title>
 <style>
 html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#0b1720;color:#f2f6f8;font-family:Arial,"Helvetica Neue",sans-serif}
 *{-webkit-box-sizing:border-box;box-sizing:border-box}
@@ -89,6 +89,12 @@ body{padding:1.4vh 1.4vw}
 .plButton{display:block;background:#74232d;border:1px solid #b34c56;border-radius:.45vw;color:#fff;text-decoration:none;font-size:1.8vh;font-weight:bold;padding:.8vh .65vw;margin:.45vh 0 .85vh;white-space:normal}
 .arsenalRail .arsenalMatch{font-size:1.65vh;padding:.55vh 0 .25vh}
 .arsenalRail .arsenalStatus{font-size:1.4vh}
+
+.arsenalLabel{font-size:1.35vh;color:#efb3b7;font-weight:bold}
+.arsenalMatch small{font-size:1.25vh;color:#b8c8d0;font-weight:normal}
+.arsenalTable{font-size:1.35vh;line-height:1.35}
+.arsenalTable td{padding:.28vh .22vw}
+.arsenalSource{font-size:1.0vh;line-height:1.35}
 </style>
 </head>
 <body>
@@ -113,15 +119,22 @@ body{padding:1.4vh 1.4vw}
    </div>
   </div>
   <div class="arsenalRail panel arsenal">
-   <h2>🔴 阿仙奴・英超官方資訊</h2>
-   <div class="arsenalStatus">以下連結直接前往 Premier League 官方網站</div>
-   <div class="arsenalMatch">阿仙奴球隊資訊、比賽及近期賽果</div>
-   <a class="plButton" href="https://www.premierleague.com/en/clubs/3/ensenal/news" target="_blank">阿仙奴官方球隊頁 ↗</a>
-   <div class="arsenalMatch">英超聯賽排名・積分榜</div>
-   <a class="plButton" href="https://www.premierleague.com/en/tables/premier-league" target="_blank">英超官方聯賽榜 ↗</a>
-   <div class="arsenalMatch">英超完整賽程及賽果</div>
-   <a class="plButton" href="https://www.premierleague.com/en/news/4675097/all-380-fixtures-for-2026-27" target="_blank">官方賽程列表 ↗</a>
-   <div class="arsenalSource">資料來源：Premier League</div>
+   <h2>🔴 阿仙奴・英超資訊</h2>
+   <div class="arsenalStatus">英超官方資料快照｜更新至 2027年1月1日</div>
+   <div class="arsenalMatch"><span class="arsenalLabel">上場賽果</span><br/>富咸 1–2 阿仙奴<br/><small>2026年12月30日｜英超</small></div>
+   <div class="arsenalMatch"><span class="arsenalLabel">下場賽程</span><br/>阿仙奴 vs 葉士域治<br/><small>2027年1月2日｜15:00 英國時間</small></div>
+   <div class="tableTitle">英超排名</div>
+   <div class="arsenalTable">
+    <table>
+     <tr><td>#</td><td>球隊</td><td>賽</td><td>積分</td></tr>
+     <tr class="arsenalRow"><td>1</td><td>阿仙奴</td><td>18</td><td>41</td></tr>
+     <tr><td>2</td><td>曼城</td><td>18</td><td>35</td></tr>
+     <tr><td>3</td><td>白禮頓</td><td>18</td><td>34</td></tr>
+     <tr><td>4</td><td>利物浦</td><td>18</td><td>33</td></tr>
+     <tr><td>5</td><td>列斯聯</td><td>18</td><td>30</td></tr>
+    </table>
+   </div>
+   <div class="arsenalSource"><a href="https://www.premierleague.com/en/clubs/3/arsenal/overview?tab=stats" target="_blank">英超官方阿仙奴頁 ↗</a>　<a href="https://www.premierleague.com/en/tables/premier-league/2026-27" target="_blank">完整聯賽榜 ↗</a></div>
   </div>
   <div class="weatherRail">
    <div class="panel weather">
@@ -145,7 +158,7 @@ body{padding:1.4vh 1.4vw}
    <div class="newscol"><div class="coltitle">🌍 國際各地</div><div class="items" id="worldNews"><div class="story">正在載入新聞…</div></div></div>
   </div>
  </div>
- <div class="footer"><span class="update">最後更新：<span id="updated">等待更新</span>　｜　家庭資訊中心 v1.6.4</span></div>
+ <div class="footer"><span class="update">最後更新：<span id="updated">等待更新</span>　｜　家庭資訊中心 v1.6.5</span></div>
  <div id="message"></div>
 </div>
 <script type="text/javascript">
@@ -162,20 +175,25 @@ body{padding:1.4vh 1.4vw}
   var n=new Date(),l=new Date(n.getTime()+offset('London',n)*60000);
   var ds=l.getUTCFullYear()+'-'+pad(l.getUTCMonth()+1)+'-'+pad(l.getUTCDate());
   xhr('https://data.weather.gov.hk/weatherAPI/opendata/lunardate.php?date='+ds,function(err,data){
-   if(err){document.getElementById('dateLunar').innerHTML='農曆日期暫未能載入';return;}
+   if(err){document.getElementById('dateLunar').innerHTML='農曆資料暫不可用（香港天文台）';return;}
    try{var j=JSON.parse(data);document.getElementById('dateLunar').innerHTML=(j.LunarYear||'')+' '+(j.LunarDate||'');}
    catch(e){document.getElementById('dateLunar').innerHTML='農曆日期暫未能載入';}
   });
  }
  loadLunarDate();setInterval(loadLunarDate,6*60*60*1000);
- function xhr(url,cb){var x=new XMLHttpRequest();x.onreadystatechange=function(){if(x.readyState===4){if(x.status>=200&&x.status<300)cb(null,x.responseText);else cb('HTTP '+x.status);}};x.onerror=function(){cb('網絡錯誤');};x.open('GET',url,true);x.timeout=15000;x.ontimeout=function(){cb('連線逾時');};x.send(null);}
+ function xhr(url,cb,timeoutMs){var x=new XMLHttpRequest(),finished=false,timer=setTimeout(function(){finish('連線逾時');},timeoutMs||12000);
+  function finish(err,data){if(finished)return;finished=true;clearTimeout(timer);if(err){cb(err);return;}cb(null,data);}
+  x.onreadystatechange=function(){if(x.readyState===4){if(x.status>=200&&x.status<300)finish(null,x.responseText);else finish('HTTP '+x.status);}};
+  x.onerror=function(){finish('網絡錯誤');};x.ontimeout=function(){finish('連線逾時');};
+  try{x.open('GET',url,true);x.send(null);}catch(e){finish('無法發出請求');}
+ }
  function weatherText(c){if(c===0)return '天晴';if(c===1)return '大致天晴';if(c===2)return '部分時間多雲';if(c===3)return '陰天';if(c===45||c===48)return '有霧';if(c>=51&&c<=57)return '毛毛雨';if(c>=61&&c<=67)return '下雨';if(c>=71&&c<=77)return '下雪';if(c>=80&&c<=82)return '驟雨';if(c>=95)return '雷暴';return '天氣狀況';}
  function weatherIcon(c){if(c===0)return '☀';if(c===1)return '🌤';if(c===2)return '⛅';if(c===3)return '☁';if(c===45||c===48)return '🌫';if(c>=51&&c<=67)return '🌧';if(c>=71&&c<=77)return '❄';if(c>=80&&c<=82)return '🌦';if(c>=95)return '⛈';return '◉';}
  function shortDay(v){var d=new Date(v+'T12:00:00');return ['日','一','二','三','四','五','六'][d.getDay()];}
  function loadWeather(){
   var u='https://api.open-meteo.com/v1/forecast?latitude=51.5072&longitude=-0.1276&current=temperature_2m,weather_code,wind_speed_10m&hourly=temperature_2m,precipitation_probability,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Europe%2FLondon&forecast_days=7';
   xhr(u,function(err,data){
-   if(err){document.getElementById('weatherText').innerHTML='暫時未能取得天氣';return;}
+   if(err){document.getElementById('weatherText').innerHTML='天氣來源暫時未能連線（Open-Meteo）';document.getElementById('hourlyForecast').innerHTML='<div class="forecastItem">天氣資料暫不可用</div>';document.getElementById('dailyForecast').innerHTML='<div class="forecastItem">請稍後重試</div>';return;}
    try{
     var j=JSON.parse(data),c=j.current,d=j.daily,h=j.hourly;
     document.getElementById('temperature').innerHTML=Math.round(c.temperature_2m)+'°C';
@@ -211,7 +229,7 @@ body{padding:1.4vh 1.4vw}
  function dateScore(v){var d=new Date(v);return isNaN(d.getTime())?0:d.getTime();}
  function rank(item){var t=(item.title||'').toLowerCase(),stamp=dateScore(item.pubDate),age=stamp?Math.max(0,(new Date().getTime()-stamp)/3600000):72,score=Math.max(0,72-age),kw=['政府','首相','選舉','法院','警察','經濟','通脹','利率','預算','戰爭','襲擊','地震','風暴','火災','事故','外交','prime minister','election','government','court','police','economy','inflation','budget','war','attack','earthquake','storm','fire','sanctions'];var i;for(i=0;i<kw.length;i++)if(t.indexOf(kw[i])>=0)score+=12;return score;}
  function breaking(item){var t=(item.title||'').toLowerCase(),kw=['突發','速報','緊急','地震','海嘯','爆炸','槍擊','恐襲','breaking','urgent','emergency','earthquake','tsunami','explosion','shooting','terror','attack'];var i;for(i=0;i<kw.length;i++)if(t.indexOf(kw[i])>=0)return true;return false;}
- function translate(text,cb){var u='https://api.mymemory.translated.net/get?q='+encodeURIComponent(text)+'&langpair=en|zh-TW';xhr(u,function(err,data){if(err){cb(null);return;}try{var j=JSON.parse(data);cb(j.responseData&&j.responseData.translatedText?j.responseData.translatedText:null);}catch(e){cb(null);}});}
+ function translate(text,cb){var u='https://api.mymemory.translated.net/get?q='+encodeURIComponent(text)+'&langpair=en|zh-TW';xhr(u,function(err,data){if(err){cb(null);return;}try{var j=JSON.parse(data);cb(j.responseData&&j.responseData.translatedText?j.responseData.translatedText:null);}catch(e){cb(null);}},7000);}
  function story(feed,item,translated){var title=translated||item.title||'未有標題';return '<div class="story"><div class="headline"><a href="'+esc(item.link||'#')+'" target="_blank">'+esc(title)+'</a></div><div class="meta">'+feed.name+' · '+esc(item.pubDate||'')+'</div></div>';}
  function loadFeed(feed,done){var u='https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(feed.url);xhr(u,function(err,data){if(err){done({feed:feed,items:[]});return;}try{var j=JSON.parse(data),a=j.items||[];a.sort(function(x,y){return rank(y)-rank(x);});done({feed:feed,items:a});}catch(e){done({feed:feed,items:[]});}});}
  function fitNews(){var h=window.innerHeight||768,w=window.innerWidth||1024,base=Math.max(13,Math.min(22,h*0.0205,w*0.015));var nodes=document.getElementsByClassName('headline'),i;for(i=0;i<nodes.length;i++){nodes[i].style.fontSize=base+'px';}var meta=document.getElementsByClassName('meta');for(i=0;i<meta.length;i++){meta[i].style.fontSize=Math.max(9,base*.62)+'px';}}
@@ -220,7 +238,7 @@ body{padding:1.4vh 1.4vw}
   for(i=0;i<keys.length;i++){(function(key){var target=document.getElementById(key),items=groups[key]||[],seen={},unique=[],q,boxH=target.clientHeight||300,headlinePx=Math.max(13,Math.min(21,(window.innerHeight||768)*.019)),per=Math.max(2,Math.min(3,Math.floor(boxH/(headlinePx*2.35))));
    items.sort(function(a,b){return rank(b)-rank(a);});
    for(q=0;q<items.length;q++){var sig=(items[q].title||'').toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]/g,'');if(!seen[sig]){seen[sig]=1;unique.push(items[q]);}}
-   var chosen=unique.slice(0,per);if(!chosen.length){target.innerHTML='<div class="story">暫時未能載入新聞，請檢查網絡或 RSS 來源。</div>';return;}
+   var chosen=unique.slice(0,per);if(!chosen.length){target.innerHTML='<div class="story">新聞來源暫不可用（RSS 中介服務），請稍後重試。</div>';return;}
    var pending=chosen.length,rendered=[],n;for(n=0;n<chosen.length;n++){(function(item,index){translate(item.title||'',function(t){rendered[index]=story({name:item._source||'新聞'},item,t);pending--;if(pending===0){target.innerHTML=rendered.join('');fitNews();}});})(chosen[n],n);}
   })(keys[i]);}
   var found=null;for(i=0;i<results.length&&!found;i++){for(j=0;j<results[i].items.length;j++){if(breaking(results[i].items[j])){found={feed:results[i].feed,item:results[i].items[j]};break;}}}

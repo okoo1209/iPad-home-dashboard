@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="資訊中心">
-<title>家庭資訊中心 v1.6.7｜獨立更新狀態・手動重新整理</title>
+<title>家庭資訊中心 v1.6.8｜診斷狀態可見</title>
 <style>
 html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#0b1720;color:#f2f6f8;font-family:Arial,"Helvetica Neue",sans-serif}
 *{-webkit-box-sizing:border-box;box-sizing:border-box}
@@ -105,6 +105,8 @@ body{padding:1.4vh 1.4vw}
 .arsenalTable tr.arsenalRow{font-weight:bold;color:#f3c969}
 .arsenalSource{font-size:10px;line-height:1.8;margin-top:8px}
 .arsenalSource a{color:#8fc7ff}
+
+.diagnosticStatus{position:fixed;left:8px;right:8px;bottom:4px;z-index:9999;background:#142238;color:#fff;border:1px solid #58708e;border-radius:6px;padding:5px 9px;font-size:10px;line-height:1.35;opacity:.94;pointer-events:none}
 </style>
 </head>
 <body>
@@ -163,8 +165,8 @@ body{padding:1.4vh 1.4vw}
    <div class="newscol"><div class="coltitle">🌍 國際各地</div><div class="items" id="worldNews"><div class="story">正在載入新聞…</div></div></div>
   </div>
  </div>
- <div class="footer"><span class="update">最後更新：<span id="updated">頁面已啟動</span>　<button type="button" onclick="window.dashboardRefresh && window.dashboardRefresh()">手動重新整理</button>　｜　家庭資訊中心 v1.6.7｜獨立更新狀態・手動重新整理</span></div>
- <div id="message"></div>
+ <div class="footer"><span class="update">最後更新：<span id="updated">頁面已啟動</span>　<button type="button" onclick="window.dashboardRefresh && window.dashboardRefresh()">手動重新整理</button>　｜　家庭資訊中心 v1.6.8｜診斷狀態可見</span></div>
+ <div id="message"></div><div id="diagnosticStatus" class="diagnosticStatus">診斷：JavaScript 正在啟動…</div>
 </div>
 <script type="text/javascript">
 (function(){
@@ -177,19 +179,23 @@ body{padding:1.4vh 1.4vw}
   arsenal: 60 * 1000,
   standings: 5 * 60 * 1000
  };
- window.onerror=function(msg,src,line){var e=document.getElementById('message');if(e)e.innerHTML='程式錯誤：'+msg+'（第 '+line+' 行）';return false;};
+ window.onerror=function(msg,src,line){
+  var e=document.getElementById('message'),d=document.getElementById('diagnosticStatus');
+  var detail='JavaScript 錯誤：'+msg+'（第 '+line+' 行）';
+  if(e)e.innerHTML=detail;if(d)d.innerHTML='診斷：'+detail;
+  return false;
+ };
  function markUpdated(source){
-  var el=document.getElementById('updated');
-  if(el){
-   var now=new Date();
-   el.innerHTML=now.toLocaleTimeString('en-GB')+'（'+source+'）';
-  }
+  var el=document.getElementById('updated'),diag=document.getElementById('diagnosticStatus');
+  var now=new Date(),stamp=now.toLocaleTimeString('en-GB');
+  if(el)el.innerHTML=stamp+'（'+source+'）';
+  if(diag)diag.innerHTML='診斷：JavaScript 已啟動｜最近回應：'+source+'｜'+stamp;
  }
  function markWaiting(message){
   var el=document.getElementById('updated');
   if(el)el.innerHTML=message||'資料連線中…';
  }
- markUpdated('頁面已啟動');
+ markUpdated('頁面 JavaScript 已啟動');
  function pad(n){return n<10?'0'+n:n;}
  function lastSunday(y,m){var d=new Date(Date.UTC(y,m+1,0));return d.getUTCDate()-d.getUTCDay();}
  function nthSunday(y,m,n){var d=new Date(Date.UTC(y,m,1));return 1+((7-d.getUTCDay())%7)+7*(n-1);}
@@ -197,7 +203,7 @@ body{padding:1.4vh 1.4vw}
  function showClock(city,id,dateid){var n=new Date(),o=offset(city,n),d=new Date(n.getTime()+o*60000);document.getElementById(id).innerHTML=pad(d.getUTCHours())+':'+pad(d.getUTCMinutes());if(dateid)document.getElementById(dateid).innerHTML=o?'英國夏令時間':'格林威治標準時間';}
  function clocks(){var n=new Date(),l=new Date(n.getTime()+offset('London',n)*60000);document.getElementById('dateGregorian').innerHTML=l.getUTCFullYear()+'年'+pad(l.getUTCMonth()+1)+'月'+pad(l.getUTCDate())+'日';document.getElementById('weekday').innerHTML=['星期日','星期一','星期二','星期三','星期四','星期五','星期六'][l.getUTCDay()];document.getElementById('calendarMonth').innerHTML=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'][l.getUTCMonth()];document.getElementById('calendarDay').innerHTML=pad(l.getUTCDate());showClock('London','clockLondon','dateLondon');showClock('HK','clockHongKong',null);showClock('Tokyo','clockTokyo',null);}
  clocks();setInterval(clocks,UPDATE_INTERVALS.clock);
- function loadLunarDate(){
+ function loadLunarDate(){markUpdated('正在查詢農曆');
   var n=new Date(),l=new Date(n.getTime()+offset('London',n)*60000);
   var ds=l.getUTCFullYear()+'-'+pad(l.getUTCMonth()+1)+'-'+pad(l.getUTCDate());
   xhr('https://data.weather.gov.hk/weatherAPI/opendata/lunardate.php?date='+ds,function(err,data){
@@ -216,7 +222,7 @@ body{padding:1.4vh 1.4vw}
  function weatherText(c){if(c===0)return '天晴';if(c===1)return '大致天晴';if(c===2)return '部分時間多雲';if(c===3)return '陰天';if(c===45||c===48)return '有霧';if(c>=51&&c<=57)return '毛毛雨';if(c>=61&&c<=67)return '下雨';if(c>=71&&c<=77)return '下雪';if(c>=80&&c<=82)return '驟雨';if(c>=95)return '雷暴';return '天氣狀況';}
  function weatherIcon(c){if(c===0)return '☀';if(c===1)return '🌤';if(c===2)return '⛅';if(c===3)return '☁';if(c===45||c===48)return '🌫';if(c>=51&&c<=67)return '🌧';if(c>=71&&c<=77)return '❄';if(c>=80&&c<=82)return '🌦';if(c>=95)return '⛈';return '◉';}
  function shortDay(v){var d=new Date(v+'T12:00:00');return ['日','一','二','三','四','五','六'][d.getDay()];}
- function loadWeather(){
+ function loadWeather(){markUpdated('正在查詢天氣');
   var u='https://api.open-meteo.com/v1/forecast?latitude=51.5072&longitude=-0.1276&current=temperature_2m,weather_code,wind_speed_10m&hourly=temperature_2m,precipitation_probability,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Europe%2FLondon&forecast_days=7';
   xhr(u,function(err,data){
    if(err){markUpdated('天氣連線失敗');document.getElementById('weatherText').innerHTML='天氣來源暫時未能連線（Open-Meteo）';document.getElementById('hourlyForecast').innerHTML='<div class="forecastItem">天氣資料暫不可用</div>';document.getElementById('dailyForecast').innerHTML='<div class="forecastItem">請稍後重試</div>';return;}
@@ -271,7 +277,7 @@ body{padding:1.4vh 1.4vw}
   if(found){document.getElementById('breakingLink').innerHTML='● 突發新聞｜'+esc(found.item.title||'最新消息');document.getElementById('breakingLink').href=esc(found.item.link||'#');document.getElementById('breakingBox').style.display='block';}else document.getElementById('breakingBox').style.display='none';
   markUpdated('新聞完成');
  }
- function loadNews(){var results=[],finished=0,i;for(i=0;i<feeds.length;i++){(function(k){loadFeed(feeds[k],function(r){results[k]=r;finished++;if(finished===feeds.length)renderNews(results);});})(i);}}
+ function loadNews(){markUpdated('正在查詢新聞 RSS');var results=[],finished=0,i;for(i=0;i<feeds.length;i++){(function(k){loadFeed(feeds[k],function(r){results[k]=r;finished++;if(finished===feeds.length)renderNews(results);});})(i);}}
 
 
 
@@ -293,7 +299,7 @@ body{padding:1.4vh 1.4vw}
   return {date:ev.date||c.date,completed:completed,live:live,score:score,home:home,opponent:opp.team.displayName||b,
    title:home?a+' vs '+b:b+' vs '+a,label:label,league:(ev.season&&ev.season.displayName)||'英超'};
  }
- function loadArsenal(){
+ function loadArsenal(){markUpdated('正在查詢阿仙奴賽程');
   xhr(ESPN_TEAM_SCHEDULE,function(err,data){
    if(err){footballFailure('阿仙奴賽程暫時未能更新');return;}
    try{
@@ -319,7 +325,7 @@ body{padding:1.4vh 1.4vw}
   for(i=0;i<a.length;i++)for(j=0;j<names.length;j++)if(a[i].name===names[j]||a[i].abbreviation===names[j])return a[i].displayValue!==undefined?a[i].displayValue:a[i].value;
   return '–';
  }
- function loadStandings(){
+ function loadStandings(){markUpdated('正在查詢英超排名');
   xhr(ESPN_STANDINGS,function(err,data){
    if(err){footballFailure('英超排名暫時未能更新');return;}
    try{

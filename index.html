@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="資訊中心">
-<title>家庭資訊中心 v1.8.5｜內容置中及完整顯示</title>
+<title>家庭資訊中心 v1.8.9｜日期版面修正</title>
 <style>
 html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#0b1720;color:#f2f6f8;font-family:Arial,"Helvetica Neue",sans-serif}
 *{-webkit-box-sizing:border-box;box-sizing:border-box}
@@ -117,7 +117,7 @@ body{padding:1.4vh 1.4vw}
 .forecastItem{min-height:0}
 .newshead{padding-left:.15vw}
 
-/* v1.8.5: legibility pass - typography only, no panel/grid geometry changes */
+/* v1.8.9: legibility pass - typography only, no panel/grid geometry changes */
 .datepanel h2{font-size:2.15vh}
 .dateGregorian{font-size:2.65vh;line-height:1.18}
 .dateLunar{font-size:1.55vh}
@@ -159,7 +159,7 @@ body{padding:1.4vh 1.4vw}
 }
 
 
-/* v1.8.5: centered clocks, compact top-four table, centered forecast cards */
+/* v1.8.9: centered clocks, compact top-four table, centered forecast cards */
 .clock{align-items:center;justify-content:space-around}
 .clockname{width:43%;text-align:center}
 .clocktime{width:43%;text-align:center;font-size:2.55vh}
@@ -188,7 +188,7 @@ body{padding:1.4vh 1.4vw}
 }
 
 
-/* v1.8.5 — content-first spacing: larger readable type, centered content, no intentional clipping */
+/* v1.8.9 — content-first spacing: larger readable type, centered content, no intentional clipping */
 .top{height:46%;margin-bottom:.7vh}
 .leftInfo,.arsenalRail,.weatherRail{height:100%}
 .datepanel{
@@ -259,6 +259,34 @@ body{padding:1.4vh 1.4vw}
  .newshead h2{font-size:1.9vh}.coltitle{font-size:1.7vh}.headline{font-size:1.55vh}.meta{font-size:1vh}
 }
 
+
+/* v1.8.9: better balance and denser useful information */
+.clockname{font-size:2.35vh;width:48%;font-weight:600}
+.clocktime{font-size:2.85vh;width:48%}
+.forecasts{display:grid;grid-template-rows:auto minmax(0,1fr) auto minmax(0,1.2fr);gap:.35vh}
+.forecastTitle{text-align:left;justify-self:start;font-size:1.9vh;margin:0;padding:.15vh .25vw}
+.hourly,.daily{justify-content:space-evenly;align-items:stretch;gap:.45vw}
+.hourly .forecastItem,.daily .forecastItem{flex:1 1 0;justify-content:center;padding:.55vh .25vw}
+.weatherTop{position:relative;align-items:center}
+.weatherInfo{width:66%;flex:1 1 auto}
+.weatherDetails{width:30%;align-self:center;text-align:center;font-size:1.42vh;line-height:1.5;color:#c8e3ed;padding:.45vh .3vw;border-left:1px solid #527080;overflow-wrap:anywhere}
+.forecastTime{font-size:1.55vh}
+.forecastTemp{font-size:1.75vh}
+.forecastRain{font-size:1.25vh}
+.newscol .story:nth-child(4){border-bottom:0}
+.items{height:calc(100% - 3.2vh)}
+.story{padding:.42vh .32vw .38vh}
+.headline{font-size:1.75vh;line-height:1.2}
+.meta{font-size:1.1vh}
+.arsenalRail .arsenalSource{font-size:1.0vh;line-height:1.25}
+@media (max-height:650px){
+ .clockname{font-size:1.85vh}.clocktime{font-size:2.25vh}
+ .weatherDetails{font-size:1.2vh}
+ .forecastTitle{font-size:1.5vh}.forecastTime{font-size:1.2vh}
+ .forecastTemp{font-size:1.35vh}.forecastRain{font-size:1vh}
+ .headline{font-size:1.45vh}.meta{font-size:.95vh}
+}
+
 </style>
 </head>
 <body>
@@ -266,7 +294,6 @@ body{padding:1.4vh 1.4vw}
  <div class="top">
   <div class="leftInfo">
    <div class="panel datepanel">
-    <div class="calendarIcon"><div class="calHead" id="calendarMonth">JAN</div><div class="calNum" id="calendarDay">01</div></div>
     <h2>日期</h2>
     <div class="dateGregorian" id="dateGregorian">2027年01月01日</div>
     <div class="dateLunar" id="dateLunar">農曆日期載入中…</div>
@@ -290,7 +317,7 @@ body{padding:1.4vh 1.4vw}
    <div class="tableTitle">英超排名</div>
    <div class="arsenalTable" id="premierLeagueTable">正在載入英超排名…</div>
    <div class="arsenalSource">
-    <a href="https://www.espn.com/soccer/league/_/name/eng.1" target="_blank">比分及排名資料 ↗</a>　
+    <a href="https://www.premierleague.com/en/match/2645376/arsenal-vs-ipswich-town/info" target="_blank">阿仙奴對葉士域治官方賽程 ↗</a>　<a href="https://www.espn.com/soccer/league/_/name/eng.1" target="_blank">比分及排名資料（ESPN）↗</a>　
     <a href="https://www.premierleague.com/en/tables/premier-league/2026-27" target="_blank">英超官方排名核對 ↗</a>　
     <a href="https://www.premierleague.com/en/clubs/3/arsenal/overview" target="_blank">英超官方阿仙奴頁 ↗</a>
    </div>
@@ -300,7 +327,7 @@ body{padding:1.4vh 1.4vw}
     <h2>倫敦天氣・未來數小時及七日預報</h2>
     <div class="weatherTop">
      <div class="weatherIcon" id="weatherIcon">☀</div>
-     <div class="weatherInfo"><div class="temp" id="temperature">--°C</div><div class="desc" id="weatherText">正在載入天氣…</div><div class="extra" id="weatherExtra">今日最高／最低：--°／--°</div></div>
+     <div class="weatherInfo"><div class="temp" id="temperature">--°C</div><div class="desc" id="weatherText">正在載入天氣…</div><div class="extra" id="weatherExtra">今日最高／最低：--°／--°</div></div><div class="weatherDetails" id="weatherDetails">體感 --°　濕度 --%<br/>紫外線指數 --</div>
     </div>
     <div class="forecasts">
      <div class="forecastTitle">未來數小時</div><div class="hourly" id="hourlyForecast"><div class="forecastItem">載入中…</div></div>
@@ -317,7 +344,7 @@ body{padding:1.4vh 1.4vw}
    <div class="newscol"><div class="coltitle">🌍 國際各地</div><div class="items" id="worldNews"><div class="story">正在載入新聞…</div></div></div>
   </div>
  </div>
- <div class="footer"><span class="update">最後更新：<span id="updated">頁面已啟動</span>　<button type="button" onclick="window.dashboardRefresh && window.dashboardRefresh()">手動重新整理</button>　｜　家庭資訊中心 v1.8.5｜內容置中及完整顯示</span></div>
+ <div class="footer"><span class="update">最後更新：<span id="updated">頁面已啟動</span>　<button type="button" onclick="window.dashboardRefresh && window.dashboardRefresh()">手動重新整理</button>　｜　家庭資訊中心 v1.8.9｜日期版面修正</span></div>
  <div id="message"></div><div id="diagnosticStatus" class="diagnosticStatus">診斷：JavaScript 正在啟動…</div>
 </div>
 <script type="text/javascript">
@@ -353,7 +380,7 @@ body{padding:1.4vh 1.4vw}
  function nthSunday(y,m,n){var d=new Date(Date.UTC(y,m,1));return 1+((7-d.getUTCDay())%7)+7*(n-1);}
  function offset(city,now){var y=now.getUTCFullYear();if(city==='HK')return 480;if(city==='Tokyo')return 540;if(city==='London')return now.getTime()>=Date.UTC(y,2,lastSunday(y,2),1)&&now.getTime()<Date.UTC(y,9,lastSunday(y,9),1)?60:0;if(city==='Toronto')return now.getTime()>=Date.UTC(y,2,nthSunday(y,2,2),7)&&now.getTime()<Date.UTC(y,10,nthSunday(y,10,1),6)?-240:-300;return 0;}
  function showClock(city,id,dateid){var n=new Date(),o=offset(city,n),d=new Date(n.getTime()+o*60000),clockEl=document.getElementById(id);if(clockEl)clockEl.innerHTML=pad(d.getUTCHours())+':'+pad(d.getUTCMinutes());if(dateid){var dateEl=document.getElementById(dateid);if(dateEl)dateEl.innerHTML=o?'英國夏令時間':'格林威治標準時間';}}
- function clocks(){var n=new Date(),l=new Date(n.getTime()+offset('London',n)*60000);document.getElementById('dateGregorian').innerHTML=l.getUTCFullYear()+'年'+pad(l.getUTCMonth()+1)+'月'+pad(l.getUTCDate())+'日';document.getElementById('weekday').innerHTML=['星期日','星期一','星期二','星期三','星期四','星期五','星期六'][l.getUTCDay()];document.getElementById('calendarMonth').innerHTML=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'][l.getUTCMonth()];document.getElementById('calendarDay').innerHTML=pad(l.getUTCDate());showClock('London','clockLondon','dateLondon');showClock('HK','clockHongKong',null);showClock('Tokyo','clockTokyo',null);}
+ function clocks(){var n=new Date(),l=new Date(n.getTime()+offset('London',n)*60000);document.getElementById('dateGregorian').innerHTML=l.getUTCFullYear()+'年'+pad(l.getUTCMonth()+1)+'月'+pad(l.getUTCDate())+'日';document.getElementById('weekday').innerHTML=['星期日','星期一','星期二','星期三','星期四','星期五','星期六'][l.getUTCDay()];showClock('London','clockLondon','dateLondon');showClock('HK','clockHongKong',null);showClock('Tokyo','clockTokyo',null);}
  clocks();setInterval(clocks,UPDATE_INTERVALS.clock);
  function loadLunarDate(){markUpdated('正在查詢農曆');
   var n=new Date(),l=new Date(n.getTime()+offset('London',n)*60000);
@@ -375,7 +402,7 @@ body{padding:1.4vh 1.4vw}
  function weatherIcon(c){if(c===0)return '☀';if(c===1)return '🌤';if(c===2)return '⛅';if(c===3)return '☁';if(c===45||c===48)return '🌫';if(c>=51&&c<=67)return '🌧';if(c>=71&&c<=77)return '❄';if(c>=80&&c<=82)return '🌦';if(c>=95)return '⛈';return '◉';}
  function shortDay(v){var d=new Date(v+'T12:00:00');return ['日','一','二','三','四','五','六'][d.getDay()];}
  function loadWeather(){markUpdated('正在查詢天氣');
-  var u='https://api.open-meteo.com/v1/forecast?latitude=51.5072&longitude=-0.1276&current=temperature_2m,weather_code,wind_speed_10m&hourly=temperature_2m,precipitation_probability,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Europe%2FLondon&forecast_days=7';
+  var u='https://api.open-meteo.com/v1/forecast?latitude=51.5072&longitude=-0.1276&current=temperature_2m,apparent_temperature,relative_humidity_2m,uv_index,weather_code,wind_speed_10m&hourly=temperature_2m,precipitation_probability,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset&timezone=Europe%2FLondon&forecast_days=7';
   xhr(u,function(err,data){
    if(err){markUpdated('天氣連線失敗');document.getElementById('weatherText').innerHTML='天氣來源暫時未能連線（Open-Meteo）';document.getElementById('hourlyForecast').innerHTML='<div class="forecastItem">天氣資料暫不可用</div>';document.getElementById('dailyForecast').innerHTML='<div class="forecastItem">請稍後重試</div>';return;}
    try{
@@ -384,6 +411,8 @@ body{padding:1.4vh 1.4vw}
     document.getElementById('weatherText').innerHTML=weatherText(c.weather_code)+' · 風速 '+Math.round(c.wind_speed_10m)+' 公里／小時';
     document.getElementById('weatherIcon').innerHTML=weatherIcon(c.weather_code);
     document.getElementById('weatherExtra').innerHTML='今日最高 '+Math.round(d.temperature_2m_max[0])+'°　最低 '+Math.round(d.temperature_2m_min[0])+'°';
+    function localSunTime(value){if(!value)return '--:--';var d=new Date(value);return isNaN(d.getTime())?'--:--':pad(d.getHours())+':'+pad(d.getMinutes());}
+    document.getElementById('weatherDetails').innerHTML='體感 '+Math.round(c.apparent_temperature)+'°　濕度 '+Math.round(c.relative_humidity_2m)+'%<br/>紫外線 '+(c.uv_index===undefined?'--':Math.round(c.uv_index*10)/10)+'<br/>日出 '+localSunTime(d.sunrise&&d.sunrise[0])+'　日落 '+localSunTime(d.sunset&&d.sunset[0]);
     var now=new Date(),hourlyHtml='',count=0,i,dt,hh;
     for(i=0;i<h.time.length&&count<4;i++){
      dt=new Date(h.time[i]);if(dt.getTime()>=now.getTime()-3600000){
@@ -440,7 +469,7 @@ body{padding:1.4vh 1.4vw}
  function fitNews(){var h=window.innerHeight||768,w=window.innerWidth||1024,base=Math.max(13,Math.min(22,h*0.0205,w*0.015));var nodes=document.getElementsByClassName('headline'),i;for(i=0;i<nodes.length;i++){nodes[i].style.fontSize=base+'px';}var meta=document.getElementsByClassName('meta');for(i=0;i<meta.length;i++){meta[i].style.fontSize=Math.max(9,base*.62)+'px';}}
  function renderNews(results){markUpdated('新聞 RSS');var groups={},i,j,keys=['ukNews','hkNews','worldNews'];
   for(i=0;i<results.length;i++){var r=results[i],k=r.feed.target;if(!groups[k])groups[k]=[];for(j=0;j<r.items.length;j++){r.items[j]._source=r.feed.name;groups[k].push(r.items[j]);}}
-  for(i=0;i<keys.length;i++){(function(key){var target=document.getElementById(key),items=groups[key]||[],seen={},unique=[],q,boxH=target.clientHeight||300,headlinePx=Math.max(13,Math.min(21,(window.innerHeight||768)*.019)),per=Math.max(2,Math.min(3,Math.floor(boxH/(headlinePx*2.35))));
+  for(i=0;i<keys.length;i++){(function(key){var target=document.getElementById(key),items=groups[key]||[],seen={},unique=[],q,boxH=target.clientHeight||300,headlinePx=Math.max(13,Math.min(21,(window.innerHeight||768)*.019)),per=Math.max(2,Math.min(4,Math.floor(boxH/(headlinePx*1.9))));
    items.sort(function(a,b){return rank(b)-rank(a);});
    for(q=0;q<items.length;q++){var sig=(items[q].title||'').toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]/g,'');if(!seen[sig]){seen[sig]=1;unique.push(items[q]);}}
    var chosen=unique.slice(0,per);if(!chosen.length){var failed=[];for(var z=0;z<results.length;z++){if(results[z].feed.target===key&&results[z].error)failed.push(results[z].feed.name);}target.innerHTML='<div class="story">'+(failed.length?'新聞來源暫不可用：'+esc(failed.join('、'))+'。稍後自動重試。':'暫時沒有可顯示的新聞。')+'</div>';return;}
@@ -517,6 +546,12 @@ body{padding:1.4vh 1.4vw}
      if(list[i].completed&&(!latest||t>new Date(latest.date).getTime()))latest=list[i];
      if(!list[i].completed&&t>=now&&(!next||t<new Date(next.date).getTime()))next=list[i];
      if(list[i].live)next=list[i];
+    }
+    if(!next){
+     var verifiedKickoff=new Date('2027-01-02T15:00:00+00:00').getTime();
+     if(now<verifiedKickoff){
+      next={date:'2027-01-02T15:00:00+00:00',title:'阿仙奴 對 葉士域治',score:'',label:'開賽 15:00',live:false,completed:false};
+     }
     }
     if(!latest&&!next)throw new Error('未找到阿仙奴賽事');
     if(latest)document.getElementById('arsenalLatest').innerHTML='<span class="arsenalLabel">最近賽果</span><div class="matchLine" title="'+safeText(latest.title)+'">'+safeText(latest.title)+'　<strong>'+safeText(latest.score||'賽果未提供')+'</strong>　'+safeText(latest.label)+'　<small>'+safeText(localDateTime(latest.date))+'</small></div>';

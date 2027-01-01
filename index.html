@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="資訊中心">
-<title>家庭資訊中心 v1.6.2</title>
+<title>家庭資訊中心 v1.6.4</title>
 <style>
 html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#0b1720;color:#f2f6f8;font-family:Arial,"Helvetica Neue",sans-serif}
 *{-webkit-box-sizing:border-box;box-sizing:border-box}
@@ -16,9 +16,9 @@ body{padding:1.4vh 1.4vw}
 .leftInfo{float:left;width:24%;height:100%;margin-right:1.2%;overflow:hidden}
 .datepanel{width:100%;height:43%;background:#203747;padding:1.1vh 1vw;position:relative;border-top:.7vh solid #b64b50;margin-bottom:1.4vh}
 .datepanel h2{font-size:1.9vh;margin-bottom:.5vh}
-.dateBig{font-size:2.8vh;font-weight:bold;line-height:1.12;margin-top:.3vh}
-.dateMonthDay{margin-top:.2vh}
-.weekday{font-size:1.85vh;color:#83d1d3;margin-top:.55vh;font-weight:bold}
+.dateGregorian{font-size:2.45vh;font-weight:bold;line-height:1.2;margin-top:1.0vh;white-space:nowrap}
+.dateLunar{font-size:1.35vh;color:#d8c6a2;margin-top:.7vh;white-space:normal}
+.weekday{font-size:1.85vh;color:#83d1d3;margin-top:.8vh;font-weight:bold}
 .dateSmall{font-size:1.2vh;color:#a9bdc8;margin-top:.35vh}
 .calendarIcon{float:right;width:3.8vw;height:4.7vh;max-width:52px;background:#f4f1e9;border-radius:.5vw;overflow:hidden;text-align:center;color:#273746;margin:.2vh .1vw 0 .4vw;border:1px solid #d8d5ce}
 .calendarIcon .calHead{height:1.25vh;background:#c94e51;color:#fff;font-size:.9vh;font-weight:bold;padding-top:.12vh}
@@ -32,10 +32,15 @@ body{padding:1.4vh 1.4vw}
 .clocktime{display:inline-block;width:57%;font-size:2.15vh;font-weight:bold;white-space:nowrap;vertical-align:middle}
 .clockdate{display:none}
 .arsenalRail{float:left;width:27%;height:100%;margin-right:1.2%;padding:1.2vh 1vw;background:#202d3b;border-left:.55vw solid #d71920}
-.arsenalRail h2{font-size:1.9vh;white-space:normal;line-height:1.2;margin-bottom:.8vh}
-.arsenalStatus{font-size:1.25vh;color:#9db8c7;margin-bottom:.7vh}
-.arsenalMatch{font-size:1.65vh;line-height:1.35;padding:.65vh 0;border-bottom:1px solid #43515d;white-space:normal;word-wrap:break-word}
-.arsenalSource{font-size:1.2vh;margin-top:.8vh}
+.arsenalRail h2{font-size:2.15vh;white-space:normal;line-height:1.2;margin-bottom:1vh}
+.arsenalStatus{font-size:1.45vh;color:#b5cbd6;margin-bottom:.7vh}
+.arsenalMatch{font-size:2.05vh;line-height:1.35;font-weight:bold;padding:.9vh 0;border-bottom:1px solid #43515d;white-space:normal;word-wrap:break-word}
+.tableTitle{font-size:1.65vh;font-weight:bold;color:#f0c6c8;margin-top:1vh;margin-bottom:.45vh}
+.arsenalTable{font-size:1.35vh;line-height:1.45;color:#e4edf1;overflow:hidden}
+.arsenalTable table{width:100%;border-collapse:collapse}
+.arsenalTable td{padding:.12vh .2vw;border-bottom:1px solid #394b57;white-space:nowrap}
+.arsenalTable .arsenalRow{color:#ffb7ba;font-weight:bold;background:#3b2932}
+.arsenalSource{font-size:1.15vh;margin-top:.65vh}
 .arsenalSource a{color:#e8b5b8;text-decoration:none}
 .weatherRail{float:left;width:46.6%;height:100%;overflow:hidden}
 .weather{width:100%;height:100%;background:#18384b;padding:1.4vh 1.3vw}
@@ -73,13 +78,17 @@ body{padding:1.4vh 1.4vw}
 .footer{height:1.8%;font-size:1.1vh;color:#8ba2af;text-align:center;padding-top:.15vh;white-space:nowrap;overflow:hidden}
 #message{display:none}
 @media (max-height:650px){
- h2{font-size:1.7vh}.dateBig{font-size:2.5vh}.weekday{font-size:1.65vh}
+ h2{font-size:1.7vh}.dateGregorian{font-size:2.1vh}.weekday{font-size:1.55vh}
  .clockname{font-size:1.2vh}.clocktime{font-size:1.9vh}
  .temp{font-size:3.7vh}.desc{font-size:1.6vh}
  .forecastTitle{font-size:1.4vh}.forecastTime{font-size:1.2vh}.forecastTemp{font-size:1.45vh}
- .arsenalMatch{font-size:1.4vh}.headline{font-size:1.55vh}
+ .arsenalMatch{font-size:1.7vh}.arsenalTable{font-size:1.15vh}.headline{font-size:1.55vh}
 }
 @media (orientation:portrait){body:before{content:"請將 iPad 轉為橫向使用";position:absolute;z-index:99;left:0;top:0;width:100%;height:100%;background:#0b1720;color:#fff;font-size:5vw;text-align:center;padding-top:40vh;}}
+
+.plButton{display:block;background:#74232d;border:1px solid #b34c56;border-radius:.45vw;color:#fff;text-decoration:none;font-size:1.8vh;font-weight:bold;padding:.8vh .65vw;margin:.45vh 0 .85vh;white-space:normal}
+.arsenalRail .arsenalMatch{font-size:1.65vh;padding:.55vh 0 .25vh}
+.arsenalRail .arsenalStatus{font-size:1.4vh}
 </style>
 </head>
 <body>
@@ -89,7 +98,8 @@ body{padding:1.4vh 1.4vw}
    <div class="panel datepanel">
     <div class="calendarIcon"><div class="calHead" id="calendarMonth">JAN</div><div class="calNum" id="calendarDay">01</div></div>
     <h2>日期</h2>
-    <div class="dateBig" id="dateYear">----</div><div class="dateBig dateMonthDay" id="dateMonthDay">--月--日</div>
+    <div class="dateGregorian" id="dateGregorian">2027年01月01日</div>
+    <div class="dateLunar" id="dateLunar">農曆日期載入中…</div>
     <div class="weekday" id="weekday">星期--</div>
     <div class="dateSmall">倫敦本地日期</div>
    </div>
@@ -103,11 +113,15 @@ body{padding:1.4vh 1.4vw}
    </div>
   </div>
   <div class="arsenalRail panel arsenal">
-   <h2>🔴 阿仙奴・賽果及賽程</h2>
-   <div id="arsenalStatus" class="arsenalStatus">正在載入賽事資料…</div>
-   <div id="arsenalLast" class="arsenalMatch">最近賽果：載入中…</div>
-   <div id="arsenalNext" class="arsenalMatch">下一場：載入中…</div>
-   <div class="arsenalSource"><a href="https://www.arsenal.com/fixtures" target="_blank">阿仙奴官方賽程 ↗</a></div>
+   <h2>🔴 阿仙奴・英超官方資訊</h2>
+   <div class="arsenalStatus">以下連結直接前往 Premier League 官方網站</div>
+   <div class="arsenalMatch">阿仙奴球隊資訊、比賽及近期賽果</div>
+   <a class="plButton" href="https://www.premierleague.com/en/clubs/3/ensenal/news" target="_blank">阿仙奴官方球隊頁 ↗</a>
+   <div class="arsenalMatch">英超聯賽排名・積分榜</div>
+   <a class="plButton" href="https://www.premierleague.com/en/tables/premier-league" target="_blank">英超官方聯賽榜 ↗</a>
+   <div class="arsenalMatch">英超完整賽程及賽果</div>
+   <a class="plButton" href="https://www.premierleague.com/en/news/4675097/all-380-fixtures-for-2026-27" target="_blank">官方賽程列表 ↗</a>
+   <div class="arsenalSource">資料來源：Premier League</div>
   </div>
   <div class="weatherRail">
    <div class="panel weather">
@@ -131,7 +145,7 @@ body{padding:1.4vh 1.4vw}
    <div class="newscol"><div class="coltitle">🌍 國際各地</div><div class="items" id="worldNews"><div class="story">正在載入新聞…</div></div></div>
   </div>
  </div>
- <div class="footer"><span class="update">最後更新：<span id="updated">等待更新</span>　｜　家庭資訊中心 v1.6.2</span></div>
+ <div class="footer"><span class="update">最後更新：<span id="updated">等待更新</span>　｜　家庭資訊中心 v1.6.4</span></div>
  <div id="message"></div>
 </div>
 <script type="text/javascript">
@@ -142,8 +156,18 @@ body{padding:1.4vh 1.4vw}
  function nthSunday(y,m,n){var d=new Date(Date.UTC(y,m,1));return 1+((7-d.getUTCDay())%7)+7*(n-1);}
  function offset(city,now){var y=now.getUTCFullYear();if(city==='HK')return 480;if(city==='Tokyo')return 540;if(city==='London')return now.getTime()>=Date.UTC(y,2,lastSunday(y,2),1)&&now.getTime()<Date.UTC(y,9,lastSunday(y,9),1)?60:0;if(city==='Toronto')return now.getTime()>=Date.UTC(y,2,nthSunday(y,2,2),7)&&now.getTime()<Date.UTC(y,10,nthSunday(y,10,1),6)?-240:-300;return 0;}
  function showClock(city,id,dateid){var n=new Date(),o=offset(city,n),d=new Date(n.getTime()+o*60000);document.getElementById(id).innerHTML=pad(d.getUTCHours())+':'+pad(d.getUTCMinutes());if(dateid)document.getElementById(dateid).innerHTML=o?'英國夏令時間':'格林威治標準時間';}
- function clocks(){var n=new Date(),l=new Date(n.getTime()+offset('London',n)*60000);document.getElementById('dateYear').innerHTML=l.getUTCFullYear()+'年';document.getElementById('dateMonthDay').innerHTML=pad(l.getUTCMonth()+1)+'月'+pad(l.getUTCDate())+'日';document.getElementById('weekday').innerHTML=['星期日','星期一','星期二','星期三','星期四','星期五','星期六'][l.getUTCDay()];document.getElementById('calendarMonth').innerHTML=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'][l.getUTCMonth()];document.getElementById('calendarDay').innerHTML=pad(l.getUTCDate());showClock('London','clockLondon','dateLondon');showClock('HK','clockHongKong',null);showClock('Tokyo','clockTokyo',null);}
+ function clocks(){var n=new Date(),l=new Date(n.getTime()+offset('London',n)*60000);document.getElementById('dateGregorian').innerHTML=l.getUTCFullYear()+'年'+pad(l.getUTCMonth()+1)+'月'+pad(l.getUTCDate())+'日';document.getElementById('weekday').innerHTML=['星期日','星期一','星期二','星期三','星期四','星期五','星期六'][l.getUTCDay()];document.getElementById('calendarMonth').innerHTML=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'][l.getUTCMonth()];document.getElementById('calendarDay').innerHTML=pad(l.getUTCDate());showClock('London','clockLondon','dateLondon');showClock('HK','clockHongKong',null);showClock('Tokyo','clockTokyo',null);}
  clocks();setInterval(clocks,1000);
+ function loadLunarDate(){
+  var n=new Date(),l=new Date(n.getTime()+offset('London',n)*60000);
+  var ds=l.getUTCFullYear()+'-'+pad(l.getUTCMonth()+1)+'-'+pad(l.getUTCDate());
+  xhr('https://data.weather.gov.hk/weatherAPI/opendata/lunardate.php?date='+ds,function(err,data){
+   if(err){document.getElementById('dateLunar').innerHTML='農曆日期暫未能載入';return;}
+   try{var j=JSON.parse(data);document.getElementById('dateLunar').innerHTML=(j.LunarYear||'')+' '+(j.LunarDate||'');}
+   catch(e){document.getElementById('dateLunar').innerHTML='農曆日期暫未能載入';}
+  });
+ }
+ loadLunarDate();setInterval(loadLunarDate,6*60*60*1000);
  function xhr(url,cb){var x=new XMLHttpRequest();x.onreadystatechange=function(){if(x.readyState===4){if(x.status>=200&&x.status<300)cb(null,x.responseText);else cb('HTTP '+x.status);}};x.onerror=function(){cb('網絡錯誤');};x.open('GET',url,true);x.timeout=15000;x.ontimeout=function(){cb('連線逾時');};x.send(null);}
  function weatherText(c){if(c===0)return '天晴';if(c===1)return '大致天晴';if(c===2)return '部分時間多雲';if(c===3)return '陰天';if(c===45||c===48)return '有霧';if(c>=51&&c<=57)return '毛毛雨';if(c>=61&&c<=67)return '下雨';if(c>=71&&c<=77)return '下雪';if(c>=80&&c<=82)return '驟雨';if(c>=95)return '雷暴';return '天氣狀況';}
  function weatherIcon(c){if(c===0)return '☀';if(c===1)return '🌤';if(c===2)return '⛅';if(c===3)return '☁';if(c===45||c===48)return '🌫';if(c>=51&&c<=67)return '🌧';if(c>=71&&c<=77)return '❄';if(c>=80&&c<=82)return '🌦';if(c>=95)return '⛈';return '◉';}
@@ -204,32 +228,9 @@ body{padding:1.4vh 1.4vw}
   document.getElementById('updated').innerHTML=new Date().toLocaleTimeString();
  }
  function loadNews(){var results=[],finished=0,i;for(i=0;i<feeds.length;i++){(function(k){loadFeed(feeds[k],function(r){results[k]=r;finished++;if(finished===feeds.length)renderNews(results);});})(i);}}
- function loadArsenal(){
-  var url='https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/teams/359/schedule';
-  xhr(url,function(err,data){
-   if(err){document.getElementById('arsenalStatus').innerHTML='暫時未能連接賽事資料';document.getElementById('arsenalLast').innerHTML='請使用下方官方賽程連結查看最新資訊';document.getElementById('arsenalNext').innerHTML='';return;}
-   try{
-    var j=JSON.parse(data),ev=j.events||[],now=(new Date()).getTime(),past=null,next=null,i,e,comp,teams,home,away,scoreH,scoreA,dt,status,txt;
-    for(i=0;i<ev.length;i++){
-     e=ev[i];dt=new Date(e.date).getTime();comp=e.competitions&&e.competitions[0]?e.competitions[0]:null;
-     if(!comp)continue;teams=comp.competitors||[];home=null;away=null;
-     for(var z=0;z<teams.length;z++){if(teams[z].homeAway==='home')home=teams[z];else away=teams[z];}
-     if(!home||!away)continue;
-     status=comp.status&&comp.status.type?comp.status.type.completed:false;
-     scoreH=home.score!==undefined?home.score:'–';scoreA=away.score!==undefined?away.score:'–';
-     txt=(home.team&&home.team.displayName?home.team.displayName:'Home')+' '+scoreH+' - '+scoreA+' '+(away.team&&away.team.displayName?away.team.displayName:'Away');
-     if(status&&dt<=now){if(!past||dt>new Date(past.date).getTime())past={date:e.date,text:txt};}
-     if(!status&&dt>=now){if(!next||dt<new Date(next.date).getTime())next={date:e.date,home:home,away:away,comp:comp};}
-    }
-    document.getElementById('arsenalStatus').innerHTML='賽事資料更新：'+new Date().toLocaleTimeString();
-    if(past){var pd=new Date(past.date);document.getElementById('arsenalLast').innerHTML='最近賽果：'+past.text+'（'+pd.toLocaleDateString()+'）';}
-    else document.getElementById('arsenalLast').innerHTML='最近賽果：暫無資料';
-    if(next){var nd=new Date(next.date),hn=next.home.team.displayName,an=next.away.team.displayName,tm=pad(nd.getHours())+':'+pad(nd.getMinutes());document.getElementById('arsenalNext').innerHTML='下一場：'+hn+' vs '+an+'｜'+nd.toLocaleDateString()+' '+tm;}
-    else document.getElementById('arsenalNext').innerHTML='下一場：暫未公布';
-   }catch(ex){document.getElementById('arsenalStatus').innerHTML='賽事資料格式暫時未能讀取';}
-  });
- }
- loadWeather();loadNews();loadArsenal();setInterval(loadWeather,30*60*1000);setInterval(loadNews,30*60*1000);setInterval(loadArsenal,60*60*1000);
+
+
+ loadWeather();loadNews();setInterval(loadWeather,30*60*1000);setInterval(loadNews,30*60*1000);
  if(window.addEventListener)window.addEventListener('resize',fitNews,false);
 })();
 </script>

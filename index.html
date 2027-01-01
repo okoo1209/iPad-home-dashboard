@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="資訊中心">
-<title>家庭資訊中心</title>
+<title>家庭資訊中心 v1.5.3</title>
 <style>
 html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#0b1720;color:#f2f6f8;font-family:Arial,"Helvetica Neue",sans-serif}
 *{-webkit-box-sizing:border-box;box-sizing:border-box}
@@ -14,35 +14,35 @@ body{padding:1vh 1vw}
 #screen{width:100%;height:100%;overflow:hidden}
 .top{height:35%;overflow:hidden;white-space:normal}
 .panel{background:#192d3a;border:1px solid #385463;border-radius:1vw;padding:1vh .85vw;height:100%;float:left;overflow:hidden}
-.datepanel{width:19%;margin-right:1%;background:#203747}
-.clocks{width:31%;margin-right:1%}
-.weather{width:48%;background:#18384b}
+.datepanel{width:16%;margin-right:1%;background:#203747}
+.clocks{width:22%;margin-right:1%}
+.weather{width:60%;background:#18384b}
 h2{font-size:2vh;color:#c0d9e5;letter-spacing:.04em;margin:0 0 .7vh 0;white-space:nowrap}
-.dateBig{font-size:4.2vh;font-weight:bold;line-height:1.2;margin-top:2.2vh}
-.weekday{font-size:2.7vh;color:#83d1d3;margin-top:1.5vh;font-weight:bold}
+.dateBig{font-size:3.4vh;font-weight:bold;line-height:1.35;margin-top:2.0vh}
+.dateMonthDay{margin-top:.1vh}.weekday{font-size:2.3vh;color:#83d1d3;margin-top:1.1vh;font-weight:bold}
 .dateSmall{font-size:1.7vh;color:#a9bdc8;margin-top:1vh}
 .clockgrid{height:82%;overflow:hidden}
-.clock{float:left;width:33.333%;height:100%;padding:2vh .45vw 0;border-right:1px solid #3a5260;overflow:hidden}
+.clock{float:left;width:33.333%;height:100%;padding:1.5vh .3vw 0;border-right:1px solid #3a5260;overflow:hidden}
 .clock:last-child{border:0}
-.clockname{font-size:2vh;color:#d0e0e8;white-space:nowrap}
-.clocktime{font-size:4.2vh;font-weight:bold;margin:2.6vh 0 1vh;white-space:nowrap}
-.clockdate{font-size:1.45vh;color:#9db2bd;white-space:nowrap}
-.weatherTop{height:42%;overflow:hidden;border-bottom:1px solid #42616f;padding-bottom:.5vh}
+.clockname{font-size:1.55vh;color:#d0e0e8;white-space:nowrap}
+.clocktime{font-size:3.1vh;font-weight:bold;margin:2.0vh 0 .8vh;white-space:nowrap}
+.clockdate{font-size:1.05vh;color:#9db2bd;white-space:nowrap}
+.weatherTop{height:34%;overflow:hidden;border-bottom:1px solid #42616f;padding-bottom:.4vh}
 .weatherIcon{float:left;width:15%;font-size:6vh;text-align:center;padding-top:.5vh}
 .weatherInfo{float:left;width:85%}
 .temp{font-size:4vh;font-weight:bold;line-height:1}
 .desc{font-size:1.8vh;margin-top:.5vh;white-space:nowrap}
 .extra{font-size:1.45vh;color:#c3d2da;margin-top:.5vh;white-space:nowrap}
-.forecasts{height:56%;overflow:hidden;padding-top:.6vh}
-.forecastTitle{font-size:1.35vh;color:#a9c6d4;margin-bottom:.4vh}
+.forecasts{height:64%;overflow:hidden;padding-top:.5vh}
+.forecastTitle{font-size:1.25vh;color:#a9c6d4;margin-bottom:.25vh}
 .hourly,.daily{width:100%;overflow:hidden}
 .forecastItem{float:left;text-align:center;color:#e8f1f5;overflow:hidden}
 .hourly .forecastItem{width:25%}
 .daily .forecastItem{width:14.285%}
 .forecastTime{font-size:1.3vh;color:#a9bdc8;white-space:nowrap}
-.forecastIcon{font-size:2.6vh;line-height:1.3}
-.forecastTemp{font-size:1.55vh;font-weight:bold;white-space:nowrap}
-.forecastRain{font-size:1.15vh;color:#8ed1e8;white-space:nowrap}
+.forecastIcon{font-size:2.2vh;line-height:1.15}
+.forecastTemp{font-size:1.35vh;font-weight:bold;white-space:nowrap}
+.forecastRain{font-size:1.0vh;color:#8ed1e8;white-space:nowrap}
 .news{height:59%;margin-top:1vh;width:100%;float:none;padding:.9vh 1vw;overflow:hidden}
 .newshead{height:5.5%;min-height:20px;position:relative;overflow:hidden}
 .newshead h2{font-size:2.2vh;margin:0}
@@ -61,8 +61,8 @@ h2{font-size:2vh;color:#c0d9e5;letter-spacing:.04em;margin:0 0 .7vh 0;white-spac
 .footer{height:3%;font-size:1.35vh;color:#8ba2af;text-align:center;padding-top:.35vh;white-space:nowrap;overflow:hidden}
 #message{display:none}
 @media (max-height:650px){
- h2{font-size:1.8vh}.dateBig{font-size:3.6vh}.weekday{font-size:2.3vh}
- .clocktime{font-size:3.6vh;margin:2vh 0 .7vh}
+ h2{font-size:1.8vh}.dateBig{font-size:3.0vh}.weekday{font-size:2.0vh}
+ .clocktime{font-size:2.7vh;margin:1.5vh 0 .6vh}
  .forecastIcon{font-size:2.2vh}.forecastTemp{font-size:1.35vh}
  .news{height:59%}.headline{font-size:1.8vh}
 }
@@ -74,7 +74,7 @@ h2{font-size:2vh;color:#c0d9e5;letter-spacing:.04em;margin:0 0 .7vh 0;white-spac
  <div class="top">
   <div class="panel datepanel">
    <h2>日期</h2>
-   <div class="dateBig" id="dateFull">----</div>
+   <div class="dateBig" id="dateYear">----</div><div class="dateBig dateMonthDay" id="dateMonthDay">--月--日</div>
    <div class="weekday" id="weekday">星期--</div>
    <div class="dateSmall">倫敦本地日期</div>
   </div>
@@ -106,7 +106,7 @@ h2{font-size:2vh;color:#c0d9e5;letter-spacing:.04em;margin:0 0 .7vh 0;white-spac
    <div class="newscol"><div class="coltitle">🌍 國際各地</div><div class="items" id="worldNews"><div class="story">正在載入新聞…</div></div></div>
   </div>
  </div>
- <div class="footer"><span class="update">最後更新：<span id="updated">等待更新</span>　｜　家庭資訊中心 v1.5.2</span></div>
+ <div class="footer"><span class="update">最後更新：<span id="updated">等待更新</span>　｜　家庭資訊中心 v1.5.3</span></div>
  <div id="message"></div>
 </div>
 <script type="text/javascript">
@@ -117,7 +117,7 @@ h2{font-size:2vh;color:#c0d9e5;letter-spacing:.04em;margin:0 0 .7vh 0;white-spac
  function nthSunday(y,m,n){var d=new Date(Date.UTC(y,m,1));return 1+((7-d.getUTCDay())%7)+7*(n-1);}
  function offset(city,now){var y=now.getUTCFullYear();if(city==='HK')return 480;if(city==='Tokyo')return 540;if(city==='London')return now.getTime()>=Date.UTC(y,2,lastSunday(y,2),1)&&now.getTime()<Date.UTC(y,9,lastSunday(y,9),1)?60:0;if(city==='Toronto')return now.getTime()>=Date.UTC(y,2,nthSunday(y,2,2),7)&&now.getTime()<Date.UTC(y,10,nthSunday(y,10,1),6)?-240:-300;return 0;}
  function showClock(city,id,dateid){var n=new Date(),o=offset(city,n),d=new Date(n.getTime()+o*60000);document.getElementById(id).innerHTML=pad(d.getUTCHours())+':'+pad(d.getUTCMinutes());if(dateid)document.getElementById(dateid).innerHTML=o?'英國夏令時間':'格林威治標準時間';}
- function clocks(){var n=new Date(),l=new Date(n.getTime()+offset('London',n)*60000);document.getElementById('dateFull').innerHTML=l.getUTCFullYear()+'年'+pad(l.getUTCMonth()+1)+'月'+pad(l.getUTCDate())+'日';document.getElementById('weekday').innerHTML=['星期日','星期一','星期二','星期三','星期四','星期五','星期六'][l.getUTCDay()];showClock('London','clockLondon','dateLondon');showClock('HK','clockHongKong',null);showClock('Tokyo','clockTokyo',null);}
+ function clocks(){var n=new Date(),l=new Date(n.getTime()+offset('London',n)*60000);document.getElementById('dateYear').innerHTML=l.getUTCFullYear()+'年';document.getElementById('dateMonthDay').innerHTML=pad(l.getUTCMonth()+1)+'月'+pad(l.getUTCDate())+'日';document.getElementById('weekday').innerHTML=['星期日','星期一','星期二','星期三','星期四','星期五','星期六'][l.getUTCDay()];showClock('London','clockLondon','dateLondon');showClock('HK','clockHongKong',null);showClock('Tokyo','clockTokyo',null);}
  clocks();setInterval(clocks,1000);
  function xhr(url,cb){var x=new XMLHttpRequest();x.onreadystatechange=function(){if(x.readyState===4){if(x.status>=200&&x.status<300)cb(null,x.responseText);else cb('HTTP '+x.status);}};x.onerror=function(){cb('網絡錯誤');};x.open('GET',url,true);x.timeout=15000;x.ontimeout=function(){cb('連線逾時');};x.send(null);}
  function weatherText(c){if(c===0)return '天晴';if(c===1)return '大致天晴';if(c===2)return '部分時間多雲';if(c===3)return '陰天';if(c===45||c===48)return '有霧';if(c>=51&&c<=57)return '毛毛雨';if(c>=61&&c<=67)return '下雨';if(c>=71&&c<=77)return '下雪';if(c>=80&&c<=82)return '驟雨';if(c>=95)return '雷暴';return '天氣狀況';}
@@ -151,9 +151,12 @@ h2{font-size:2vh;color:#c0d9e5;letter-spacing:.04em;margin:0 0 .7vh 0;white-spac
  }
  /* Local feeds: London/England, Hong Kong, and international regional headlines. */
  var feeds=[
-  {name:'倫敦／英國',url:'https://feeds.bbci.co.uk/news/england/london/rss.xml',target:'ukNews'},
-  {name:'香港',url:'https://www.scmp.com/rss/91/feed',target:'hkNews'},
-  {name:'國際',url:'https://feeds.bbci.co.uk/news/world/rss.xml',target:'worldNews'}
+  {name:'BBC 英國',url:'https://feeds.bbci.co.uk/news/uk/rss.xml',target:'ukNews'},
+  {name:'The Guardian 英國',url:'https://www.theguardian.com/uk-news/rss',target:'ukNews'},
+  {name:'RTHK 香港本地',url:'https://rthk.hk/rthk/news/rss/e_expressnews_elocal.xml',target:'hkNews'},
+  {name:'SCMP 香港',url:'https://www.scmp.com/rss/91/feed/',target:'hkNews'},
+  {name:'BBC 國際',url:'https://feeds.bbci.co.uk/news/world/rss.xml',target:'worldNews'},
+  {name:'Al Jazeera 國際',url:'https://www.aljazeera.com/xml/rss/all.xml',target:'worldNews'}
  ];
  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
  function dateScore(v){var d=new Date(v);return isNaN(d.getTime())?0:d.getTime();}
@@ -163,8 +166,14 @@ h2{font-size:2vh;color:#c0d9e5;letter-spacing:.04em;margin:0 0 .7vh 0;white-spac
  function story(feed,item,translated){var title=translated||item.title||'未有標題';return '<div class="story"><div class="headline"><a href="'+esc(item.link||'#')+'" target="_blank">'+esc(title)+'</a></div><div class="meta">'+feed.name+' · '+esc(item.pubDate||'')+'</div></div>';}
  function loadFeed(feed,done){var u='https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(feed.url);xhr(u,function(err,data){if(err){done({feed:feed,items:[]});return;}try{var j=JSON.parse(data),a=j.items||[];a.sort(function(x,y){return rank(y)-rank(x);});done({feed:feed,items:a});}catch(e){done({feed:feed,items:[]});}});}
  function fitNews(){var h=window.innerHeight||768,w=window.innerWidth||1024,base=Math.max(13,Math.min(22,h*0.0205,w*0.015));var nodes=document.getElementsByClassName('headline'),i;for(i=0;i<nodes.length;i++){nodes[i].style.fontSize=base+'px';}var meta=document.getElementsByClassName('meta');for(i=0;i<meta.length;i++){meta[i].style.fontSize=Math.max(9,base*.62)+'px';}}
- function renderNews(results){var i,j;
-  for(i=0;i<results.length;i++){(function(r){var target=document.getElementById(r.feed.target),items=r.items,boxH=target.clientHeight||300,headlinePx=Math.max(14,Math.min(22,(window.innerHeight||768)*.0205)),per=Math.max(4,Math.min(10,Math.floor(boxH/(headlinePx*2.25))));if(!items.length){target.innerHTML='<div class="story">暫時未能載入新聞，請檢查網絡或 RSS 來源。</div>';return;}var chosen=items.slice(0,per),pending=chosen.length,rendered=[],q;for(q=0;q<chosen.length;q++){(function(item,index){translate(item.title||'',function(t){rendered[index]=story(r.feed,item,t);pending--;if(pending===0){target.innerHTML=rendered.join('');fitNews();}});})(chosen[q],q);}})(results[i]);}
+ function renderNews(results){var groups={},i,j,keys=['ukNews','hkNews','worldNews'];
+  for(i=0;i<results.length;i++){var r=results[i],k=r.feed.target;if(!groups[k])groups[k]=[];for(j=0;j<r.items.length;j++){r.items[j]._source=r.feed.name;groups[k].push(r.items[j]);}}
+  for(i=0;i<keys.length;i++){(function(key){var target=document.getElementById(key),items=groups[key]||[],seen={},unique=[],q,boxH=target.clientHeight||300,headlinePx=Math.max(13,Math.min(21,(window.innerHeight||768)*.019)),per=Math.max(4,Math.min(8,Math.floor(boxH/(headlinePx*2.35))));
+   items.sort(function(a,b){return rank(b)-rank(a);});
+   for(q=0;q<items.length;q++){var sig=(items[q].title||'').toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]/g,'');if(!seen[sig]){seen[sig]=1;unique.push(items[q]);}}
+   var chosen=unique.slice(0,per);if(!chosen.length){target.innerHTML='<div class="story">暫時未能載入新聞，請檢查網絡或 RSS 來源。</div>';return;}
+   var pending=chosen.length,rendered=[],n;for(n=0;n<chosen.length;n++){(function(item,index){translate(item.title||'',function(t){rendered[index]=story({name:item._source||'新聞'},item,t);pending--;if(pending===0){target.innerHTML=rendered.join('');fitNews();}});})(chosen[n],n);}
+  })(keys[i]);}
   var found=null;for(i=0;i<results.length&&!found;i++){for(j=0;j<results[i].items.length;j++){if(breaking(results[i].items[j])){found={feed:results[i].feed,item:results[i].items[j]};break;}}}
   if(found){document.getElementById('breakingLink').innerHTML='● 突發新聞｜'+esc(found.item.title||'最新消息');document.getElementById('breakingLink').href=esc(found.item.link||'#');document.getElementById('breakingBox').style.display='block';}else document.getElementById('breakingBox').style.display='none';
   document.getElementById('updated').innerHTML=new Date().toLocaleTimeString();

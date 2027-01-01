@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="資訊中心">
-<title>家庭資訊中心 v1.9.0｜展示空間優化</title>
+<title>家庭資訊中心 v1.9.1｜視覺平衡調整</title>
 <style>
 html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#0b1720;color:#f2f6f8;font-family:Arial,"Helvetica Neue",sans-serif}
 *{-webkit-box-sizing:border-box;box-sizing:border-box}
@@ -117,7 +117,7 @@ body{padding:1.4vh 1.4vw}
 .forecastItem{min-height:0}
 .newshead{padding-left:.15vw}
 
-/* v1.9.0: legibility pass - typography only, no panel/grid geometry changes */
+/* v1.9.1: legibility pass - typography only, no panel/grid geometry changes */
 .datepanel h2{font-size:2.15vh}
 .dateGregorian{font-size:2.65vh;line-height:1.18}
 .dateLunar{font-size:1.55vh}
@@ -159,7 +159,7 @@ body{padding:1.4vh 1.4vw}
 }
 
 
-/* v1.9.0: centered clocks, compact top-four table, centered forecast cards */
+/* v1.9.1: centered clocks, compact top-four table, centered forecast cards */
 .clock{align-items:center;justify-content:space-around}
 .clockname{width:43%;text-align:center}
 .clocktime{width:43%;text-align:center;font-size:2.55vh}
@@ -188,7 +188,7 @@ body{padding:1.4vh 1.4vw}
 }
 
 
-/* v1.9.0 — content-first spacing: larger readable type, centered content, no intentional clipping */
+/* v1.9.1 — content-first spacing: larger readable type, centered content, no intentional clipping */
 .top{height:46%;margin-bottom:.7vh}
 .leftInfo,.arsenalRail,.weatherRail{height:100%}
 .datepanel{
@@ -260,7 +260,7 @@ body{padding:1.4vh 1.4vw}
 }
 
 
-/* v1.9.0: better balance and denser useful information */
+/* v1.9.1: better balance and denser useful information */
 .clockname{font-size:2.35vh;width:48%;font-weight:600}
 .clocktime{font-size:2.85vh;width:48%}
 .forecasts{display:grid;grid-template-rows:auto minmax(0,1fr) auto minmax(0,1.2fr);gap:.35vh}
@@ -288,7 +288,7 @@ body{padding:1.4vh 1.4vw}
 }
 
 
-/* v1.9.0 — use available panel space for existing information; preserve dashboard grid */
+/* v1.9.1 — use available panel space for existing information; preserve dashboard grid */
 .leftInfo{display:flex;flex-direction:column;gap:1.1vh}
 .datepanel{
  height:43%;margin-bottom:0;padding:1.1vh 1.2vw;
@@ -356,6 +356,68 @@ body{padding:1.4vh 1.4vw}
  .newshead h2{font-size:1.95vh}.coltitle{font-size:1.75vh}.headline{font-size:1.55vh}.meta{font-size:1vh}
 }
 
+
+/* v1.9.1 — balanced typography scale across dashboard panels */
+.datepanel h2,.clocks h2{font-size:2.0vh;line-height:1.2}
+.dateGregorian{font-size:2.45vh;line-height:1.2}
+.dateLunar{font-size:1.45vh;line-height:1.25}
+.weekday{font-size:1.85vh;line-height:1.2}
+.dateSmall{font-size:1.15vh;line-height:1.2}
+.clockname{font-size:1.65vh;line-height:1.2;width:48%}
+.clocktime{font-size:2.45vh;line-height:1.1;width:48%}
+
+.arsenalRail h2{font-size:1.95vh;line-height:1.2}
+.arsenalStatus{font-size:1.1vh;line-height:1.25}
+.arsenalLabel{font-size:1.4vh;line-height:1.25}
+.matchLine{font-size:1.5vh;line-height:1.3}
+.matchLine small{font-size:1.05vh;line-height:1.2}
+.tableTitle{font-size:1.65vh;line-height:1.2}
+.arsenalTable,.arsenalTable table{font-size:1.3vh;line-height:1.3}
+.arsenalTable td{padding:.55vh .3vw}
+.arsenalSource{font-size:.9vh;line-height:1.2}
+
+.weather h2{font-size:1.95vh;line-height:1.2}
+.temp{font-size:4.0vh;line-height:1.05}
+.desc{font-size:1.55vh;line-height:1.25}
+.extra{font-size:1.25vh;line-height:1.25}
+.weatherDetails{font-size:1.25vh;line-height:1.45}
+.forecastTitle{font-size:1.6vh;line-height:1.2}
+.forecastTime{font-size:1.25vh;line-height:1.2}
+.forecastTemp{font-size:1.5vh;line-height:1.2}
+.forecastRain{font-size:1.05vh;line-height:1.2}
+
+.newshead h2{font-size:2.0vh;line-height:1.2}
+.coltitle{font-size:1.75vh;line-height:1.2}
+.headline{font-size:1.55vh;line-height:1.28}
+.meta{font-size:1.0vh;line-height:1.2}
+.footer{font-size:1.05vh;line-height:1.25}
+
+/* Keep the same hierarchy on shorter viewports without excessive shrinkage. */
+@media (max-height:650px){
+ .datepanel h2,.clocks h2{font-size:1.8vh}
+ .dateGregorian{font-size:2.2vh}
+ .dateLunar{font-size:1.3vh}
+ .weekday{font-size:1.65vh}
+ .clockname{font-size:1.45vh}
+ .clocktime{font-size:2.15vh}
+ .arsenalRail h2{font-size:1.75vh}
+ .arsenalLabel{font-size:1.25vh}
+ .matchLine{font-size:1.3vh}
+ .arsenalTable,.arsenalTable table{font-size:1.15vh}
+ .weather h2{font-size:1.75vh}
+ .temp{font-size:3.5vh}
+ .desc{font-size:1.35vh}
+ .extra,.weatherDetails{font-size:1.1vh}
+ .forecastTitle{font-size:1.4vh}
+ .forecastTime{font-size:1.1vh}
+ .forecastTemp{font-size:1.3vh}
+ .forecastRain{font-size:.95vh}
+ .newshead h2{font-size:1.75vh}
+ .coltitle{font-size:1.55vh}
+ .headline{font-size:1.35vh}
+ .meta,.footer{font-size:.9vh}
+}
+
 </style>
 </head>
 <body>
@@ -413,7 +475,7 @@ body{padding:1.4vh 1.4vw}
    <div class="newscol"><div class="coltitle">🌍 國際各地</div><div class="items" id="worldNews"><div class="story">正在載入新聞…</div></div></div>
   </div>
  </div>
- <div class="footer"><span class="update">最後更新：<span id="updated">頁面已啟動</span>　<button type="button" onclick="window.dashboardRefresh && window.dashboardRefresh()">手動重新整理</button>　｜　家庭資訊中心 v1.9.0｜展示空間優化</span></div>
+ <div class="footer"><span class="update">最後更新：<span id="updated">頁面已啟動</span>　<button type="button" onclick="window.dashboardRefresh && window.dashboardRefresh()">手動重新整理</button>　｜　家庭資訊中心 v1.9.1｜視覺平衡調整</span></div>
  <div id="message"></div><div id="diagnosticStatus" class="diagnosticStatus">診斷：JavaScript 正在啟動…</div>
 </div>
 <script type="text/javascript">

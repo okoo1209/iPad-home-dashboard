@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="資訊中心">
-<title>家庭資訊中心 v1.8.9｜日期版面修正</title>
+<title>家庭資訊中心 v1.9.0｜展示空間優化</title>
 <style>
 html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#0b1720;color:#f2f6f8;font-family:Arial,"Helvetica Neue",sans-serif}
 *{-webkit-box-sizing:border-box;box-sizing:border-box}
@@ -117,7 +117,7 @@ body{padding:1.4vh 1.4vw}
 .forecastItem{min-height:0}
 .newshead{padding-left:.15vw}
 
-/* v1.8.9: legibility pass - typography only, no panel/grid geometry changes */
+/* v1.9.0: legibility pass - typography only, no panel/grid geometry changes */
 .datepanel h2{font-size:2.15vh}
 .dateGregorian{font-size:2.65vh;line-height:1.18}
 .dateLunar{font-size:1.55vh}
@@ -159,7 +159,7 @@ body{padding:1.4vh 1.4vw}
 }
 
 
-/* v1.8.9: centered clocks, compact top-four table, centered forecast cards */
+/* v1.9.0: centered clocks, compact top-four table, centered forecast cards */
 .clock{align-items:center;justify-content:space-around}
 .clockname{width:43%;text-align:center}
 .clocktime{width:43%;text-align:center;font-size:2.55vh}
@@ -188,7 +188,7 @@ body{padding:1.4vh 1.4vw}
 }
 
 
-/* v1.8.9 — content-first spacing: larger readable type, centered content, no intentional clipping */
+/* v1.9.0 — content-first spacing: larger readable type, centered content, no intentional clipping */
 .top{height:46%;margin-bottom:.7vh}
 .leftInfo,.arsenalRail,.weatherRail{height:100%}
 .datepanel{
@@ -260,7 +260,7 @@ body{padding:1.4vh 1.4vw}
 }
 
 
-/* v1.8.9: better balance and denser useful information */
+/* v1.9.0: better balance and denser useful information */
 .clockname{font-size:2.35vh;width:48%;font-weight:600}
 .clocktime{font-size:2.85vh;width:48%}
 .forecasts{display:grid;grid-template-rows:auto minmax(0,1fr) auto minmax(0,1.2fr);gap:.35vh}
@@ -285,6 +285,75 @@ body{padding:1.4vh 1.4vw}
  .forecastTitle{font-size:1.5vh}.forecastTime{font-size:1.2vh}
  .forecastTemp{font-size:1.35vh}.forecastRain{font-size:1vh}
  .headline{font-size:1.45vh}.meta{font-size:.95vh}
+}
+
+
+/* v1.9.0 — use available panel space for existing information; preserve dashboard grid */
+.leftInfo{display:flex;flex-direction:column;gap:1.1vh}
+.datepanel{
+ height:43%;margin-bottom:0;padding:1.1vh 1.2vw;
+ display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+ gap:.45vh;overflow:hidden
+}
+.datepanel h2{font-size:2.5vh;line-height:1.15;margin:0 0 .25vh}
+.dateGregorian{font-size:3.05vh;line-height:1.2;margin:0;white-space:normal}
+.dateLunar{font-size:1.8vh;line-height:1.25;margin:0}
+.weekday{font-size:2.35vh;line-height:1.2;margin:0}
+.dateSmall{font-size:1.45vh;line-height:1.2;margin:0}
+.clocks{height:55.6%;padding:1.1vh 1.2vw;display:flex;flex-direction:column;justify-content:space-evenly}
+.clocks h2{font-size:2.45vh;line-height:1.2;margin:0 0 .35vh}
+.clockgrid{height:auto;flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-evenly}
+.clock{height:33.333%;min-height:0;padding:.55vh .35vw;display:flex;align-items:center;justify-content:space-evenly;gap:.3vw}
+.clockname{width:48%;font-size:2.05vh;line-height:1.2;font-weight:600;text-align:center}
+.clocktime{width:48%;font-size:3.0vh;line-height:1.1;text-align:center}
+.arsenalRail{padding:1.15vh 1vw;display:flex;flex-direction:column;gap:.35vh;overflow:hidden}
+.arsenalRail h2{font-size:2.45vh;line-height:1.2;margin:0 0 .2vh}
+.arsenalStatus{font-size:1.35vh;line-height:1.25;margin:0 0 .15vh}
+.arsenalMatch{padding:.7vh .4vw;margin:0;line-height:1.3;white-space:normal;overflow:visible}
+.arsenalLabel{display:block;font-size:1.8vh;line-height:1.2;margin-bottom:.2vh}
+.matchLine{font-size:1.85vh;line-height:1.35;padding-top:.2vh;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+.matchLine small{font-size:1.25vh;line-height:1.2}
+.tableTitle{font-size:2.0vh;line-height:1.2;margin:.5vh 0 .2vh}
+.arsenalTable{flex:1;min-height:0;max-height:none;overflow:hidden;font-size:1.7vh;line-height:1.4}
+.arsenalTable table{width:100%;height:auto;border-collapse:collapse;font-size:1.65vh;line-height:1.35}
+.arsenalTable td{padding:.8vh .35vw;white-space:normal}
+.arsenalSource{font-size:1.0vh;line-height:1.25;margin:.15vh 0 0;overflow-wrap:anywhere}
+.weather{padding:1.15vh 1vw;display:flex;flex-direction:column;gap:.35vh;overflow:hidden}
+.weather h2{font-size:2.4vh;line-height:1.2;margin:0 0 .2vh}
+.weatherTop{height:30%;min-height:0;flex:none;display:flex;align-items:center;gap:.5vw;padding:.4vh .3vw .6vh}
+.weatherIcon{float:none;width:12%;font-size:6.1vh;line-height:1;text-align:center;padding:0}
+.weatherInfo{float:none;width:55%;flex:1;min-width:0}
+.temp{font-size:5.0vh;line-height:1.05}
+.desc{font-size:2.0vh;line-height:1.25;margin:.25vh 0;white-space:normal}
+.extra{font-size:1.65vh;line-height:1.25;margin:.2vh 0;white-space:normal}
+.weatherDetails{width:31%;align-self:center;text-align:center;font-size:1.65vh;line-height:1.55;padding:.5vh .35vw;overflow-wrap:anywhere}
+.forecasts{height:auto;flex:1;min-height:0;overflow:hidden;padding:.25vh .2vw;display:grid;grid-template-rows:auto minmax(0,1fr) auto minmax(0,1.2fr);gap:.35vh}
+.forecastTitle{font-size:2.0vh;line-height:1.2;text-align:left;justify-self:start;margin:0;padding:.2vh .25vw}
+.hourly,.daily{display:flex;align-items:stretch;justify-content:space-between;gap:.45vw;min-height:0;width:100%;overflow:hidden;margin:0}
+.hourly .forecastItem,.daily .forecastItem{float:none;flex:1 1 0;width:auto;min-width:0;min-height:0;margin:0;padding:.7vh .25vw;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;box-sizing:border-box}
+.forecastTime{font-size:1.7vh;line-height:1.2;white-space:normal;margin:0 0 .2vh}
+.forecastTemp{font-size:2.0vh;line-height:1.2;white-space:normal;display:block}
+.forecastRain{font-size:1.45vh;line-height:1.2;white-space:normal;margin:.25vh 0 0}
+.news{padding:.8vh .8vw;overflow:hidden}
+.newshead{height:9%;min-height:0}
+.newshead h2{font-size:2.5vh;line-height:1.2}
+.columns{height:91%;display:flex;align-items:stretch;overflow:hidden}
+.newscol{float:none;flex:1 1 0;width:33.333%;min-width:0;padding:.65vh .8vw;overflow:hidden}
+.coltitle{font-size:2.25vh;line-height:1.2;white-space:normal;margin:0 0 .45vh;padding:.3vh 0 .45vh}
+.items{height:calc(100% - 3.4vh);overflow:hidden}
+.story{padding:.8vh .4vw .75vh;overflow:hidden}
+.headline{font-size:2.15vh;line-height:1.3;overflow-wrap:anywhere}
+.meta{font-size:1.25vh;line-height:1.25;white-space:normal;overflow-wrap:anywhere;margin-top:.3vh}
+.footer{font-size:1.35vh;line-height:1.3;padding:.25vh .4vw;overflow:hidden}
+@media (max-height:650px){
+ .datepanel h2,.clocks h2{font-size:2.0vh}
+ .dateGregorian{font-size:2.5vh}.dateLunar{font-size:1.45vh}.weekday{font-size:1.9vh}.dateSmall{font-size:1.15vh}
+ .clockname{font-size:1.55vh}.clocktime{font-size:2.35vh}
+ .arsenalRail h2{font-size:1.95vh}.arsenalLabel{font-size:1.45vh}.matchLine{font-size:1.45vh}
+ .arsenalTable,.arsenalTable table{font-size:1.25vh}.arsenalTable td{padding:.5vh .25vw}
+ .weather h2{font-size:1.95vh}.temp{font-size:4vh}.desc{font-size:1.55vh}.extra{font-size:1.25vh}.weatherDetails{font-size:1.25vh}
+ .forecastTitle{font-size:1.55vh}.forecastTime{font-size:1.25vh}.forecastTemp{font-size:1.5vh}.forecastRain{font-size:1.05vh}
+ .newshead h2{font-size:1.95vh}.coltitle{font-size:1.75vh}.headline{font-size:1.55vh}.meta{font-size:1vh}
 }
 
 </style>
@@ -344,7 +413,7 @@ body{padding:1.4vh 1.4vw}
    <div class="newscol"><div class="coltitle">🌍 國際各地</div><div class="items" id="worldNews"><div class="story">正在載入新聞…</div></div></div>
   </div>
  </div>
- <div class="footer"><span class="update">最後更新：<span id="updated">頁面已啟動</span>　<button type="button" onclick="window.dashboardRefresh && window.dashboardRefresh()">手動重新整理</button>　｜　家庭資訊中心 v1.8.9｜日期版面修正</span></div>
+ <div class="footer"><span class="update">最後更新：<span id="updated">頁面已啟動</span>　<button type="button" onclick="window.dashboardRefresh && window.dashboardRefresh()">手動重新整理</button>　｜　家庭資訊中心 v1.9.0｜展示空間優化</span></div>
  <div id="message"></div><div id="diagnosticStatus" class="diagnosticStatus">診斷：JavaScript 正在啟動…</div>
 </div>
 <script type="text/javascript">

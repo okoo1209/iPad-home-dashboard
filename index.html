@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="資訊中心">
-<title>家庭資訊中心 v1.9.5｜九天天氣版面</title>
+<title>家庭資訊中心 v1.9.6｜九天天氣及英超排名</title>
 <style>
 html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#0b1720;color:#f2f6f8;font-family:Arial,"Helvetica Neue",sans-serif}
 *{-webkit-box-sizing:border-box;box-sizing:border-box}
@@ -117,7 +117,7 @@ body{padding:1.4vh 1.4vw}
 .forecastItem{min-height:0}
 .newshead{padding-left:.15vw}
 
-/* v1.9.5: legibility pass - typography only, no panel/grid geometry changes */
+/* v1.9.6: legibility pass - typography only, no panel/grid geometry changes */
 .datepanel h2{font-size:2.15vh}
 .dateGregorian{font-size:2.65vh;line-height:1.18}
 .dateLunar{font-size:1.55vh}
@@ -159,7 +159,7 @@ body{padding:1.4vh 1.4vw}
 }
 
 
-/* v1.9.5: centered clocks, compact top-four table, centered forecast cards */
+/* v1.9.6: centered clocks, compact top-four table, centered forecast cards */
 .clock{align-items:center;justify-content:space-around}
 .clockname{width:43%;text-align:center}
 .clocktime{width:43%;text-align:center;font-size:2.55vh}
@@ -188,7 +188,7 @@ body{padding:1.4vh 1.4vw}
 }
 
 
-/* v1.9.5 — content-first spacing: larger readable type, centered content, no intentional clipping */
+/* v1.9.6 — content-first spacing: larger readable type, centered content, no intentional clipping */
 .top{height:46%;margin-bottom:.7vh}
 .leftInfo,.arsenalRail,.weatherRail{height:100%}
 .datepanel{
@@ -260,7 +260,7 @@ body{padding:1.4vh 1.4vw}
 }
 
 
-/* v1.9.5: better balance and denser useful information */
+/* v1.9.6: better balance and denser useful information */
 .clockname{font-size:2.35vh;width:48%;font-weight:600}
 .clocktime{font-size:2.85vh;width:48%}
 .forecasts{display:grid;grid-template-rows:auto minmax(0,1fr) auto minmax(0,1.2fr);gap:.35vh}
@@ -288,7 +288,7 @@ body{padding:1.4vh 1.4vw}
 }
 
 
-/* v1.9.5 — use available panel space for existing information; preserve dashboard grid */
+/* v1.9.6 — use available panel space for existing information; preserve dashboard grid */
 .leftInfo{display:flex;flex-direction:column;gap:1.1vh}
 .datepanel{
  height:43%;margin-bottom:0;padding:1.1vh 1.2vw;
@@ -357,7 +357,7 @@ body{padding:1.4vh 1.4vw}
 }
 
 
-/* v1.9.5 — balanced typography scale across dashboard panels */
+/* v1.9.6 — balanced typography scale across dashboard panels */
 .datepanel h2,.clocks h2{font-size:2.0vh;line-height:1.2}
 .dateGregorian{font-size:2.45vh;line-height:1.2}
 .dateLunar{font-size:1.45vh;line-height:1.25}
@@ -419,7 +419,7 @@ body{padding:1.4vh 1.4vw}
 }
 
 
-/* v1.9.5 requested refinements */
+/* v1.9.6 requested refinements */
 .clockname{font-size:2.45vh!important;font-weight:700}
 .clocktime{font-size:2.45vh!important}
 .arsenalStatus,.arsenalSource{display:none!important}
@@ -440,14 +440,14 @@ body{padding:1.4vh 1.4vw}
 }
 
 
-/* v1.9.5 — daily focus heading and time-limited breaking-news banner */
+/* v1.9.6 — daily focus heading and time-limited breaking-news banner */
 .newshead h2{display:flex;align-items:baseline;gap:1.0vw;flex-wrap:wrap}
 .newsSubtitle{display:inline-block;color:#79cbd0;font-size:1.55vh;font-weight:600;line-height:1.2}
 .breaking{max-width:48%;font-size:1.2vh;padding:.25vh .55vw}
 @media (max-height:650px){.newsSubtitle{font-size:1.25vh}.breaking{font-size:1.0vh}}
 
 
-/* v1.9.5 — nine-day forecast fills the available weather-panel width */
+/* v1.9.6 — nine-day forecast fills the available weather-panel width */
 .daily{
   display:flex;
   flex-wrap:nowrap;
@@ -491,6 +491,18 @@ body{padding:1.4vh 1.4vw}
   .daily .forecastRain{font-size:.9vh}
 }
 
+
+/* v1.9.6 — use the Arsenal panel's spare space for a fuller table */
+.arsenalTable{font-size:1.28vh;line-height:1.25;overflow:hidden}
+.arsenalTable table{width:100%;border-collapse:collapse;table-layout:fixed}
+.arsenalTable td{padding:.38vh .35vw;white-space:nowrap;overflow:hidden;text-overflow:clip}
+.arsenalTable tr{height:auto}
+.tableTitle{margin-top:.65vh;margin-bottom:.25vh}
+@media (max-height:650px){
+ .arsenalTable{font-size:1.12vh;line-height:1.2}
+ .arsenalTable td{padding:.28vh .25vw}
+}
+
 </style>
 </head>
 <body>
@@ -528,7 +540,7 @@ body{padding:1.4vh 1.4vw}
   </div>
   <div class="weatherRail">
    <div class="panel weather">
-    <h2>倫敦天氣・未來數小時及七日預報</h2>
+    <h2>倫敦天氣・未來數小時及九日預報</h2>
     <div class="weatherTop">
      <div class="weatherIcon" id="weatherIcon">☀</div>
      <div class="weatherInfo"><div class="temp" id="temperature">--°C</div><div class="desc" id="weatherText">正在載入天氣…</div><div class="extra" id="weatherExtra">今日最高／最低：--°／--°</div></div><div class="weatherDetails" id="weatherDetails">體感 --°　濕度 --%<br/>紫外線指數 --</div>
@@ -548,7 +560,7 @@ body{padding:1.4vh 1.4vw}
    <div class="newscol"><div class="coltitle">🌏 國際</div><div class="items" id="worldNews"><div class="story">正在載入新聞…</div></div></div>
   </div>
  </div>
- <div class="footer"><span class="update">最後更新：<span id="updated">頁面已啟動</span>　<button type="button" onclick="window.dashboardRefresh && window.dashboardRefresh()">手動重新整理</button>　｜　家庭資訊中心 v1.9.5｜九天天氣版面</span></div>
+ <div class="footer"><span class="update">最後更新：<span id="updated">頁面已啟動</span>　<button type="button" onclick="window.dashboardRefresh && window.dashboardRefresh()">手動重新整理</button>　｜　家庭資訊中心 v1.9.6｜九天天氣及英超排名</span></div>
  <div id="message"></div><div id="diagnosticStatus" class="diagnosticStatus">診斷：JavaScript 正在啟動…</div>
 </div>
 <script type="text/javascript">
@@ -790,7 +802,7 @@ body{padding:1.4vh 1.4vw}
     if(!entries.length&&j.standings&&j.standings.entries)entries=j.standings.entries;
     if(!entries.length)throw new Error('排名資料為空');
     entries.sort(function(x,y){return Number(statValue(x,['rank','playoffSeed']))-Number(statValue(y,['rank','playoffSeed']));});
-    for(i=0;i<Math.min(4,entries.length);i++){
+    for(i=0;i<Math.min(8,entries.length);i++){
      e=entries[i];var team=e.team||{},name=team.displayName||team.name||'球隊';
      var id=String(team.id||''),arsenal=(id==='359'||/arsenal/i.test(name));name=teamZh(name);
      html+='<tr'+(arsenal?' class="arsenalRow"':'')+'><td>'+safeText(statValue(e,['rank','playoffSeed']))+'</td><td>'+safeText(name)+'</td><td>'+safeText(statValue(e,['gamesPlayed','played']))+'</td><td>'+safeText(statValue(e,['pointDifferential','goalDifference','differential']))+'</td><td>'+safeText(statValue(e,['points']))+'</td></tr>';

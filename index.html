@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="資訊中心">
-<title>家庭資訊中心 v1.5.3</title>
+<title>家庭資訊中心 v1.5.4</title>
 <style>
 html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#0b1720;color:#f2f6f8;font-family:Arial,"Helvetica Neue",sans-serif}
 *{-webkit-box-sizing:border-box;box-sizing:border-box}
@@ -14,31 +14,31 @@ body{padding:1vh 1vw}
 #screen{width:100%;height:100%;overflow:hidden}
 .top{height:35%;overflow:hidden;white-space:normal}
 .panel{background:#192d3a;border:1px solid #385463;border-radius:1vw;padding:1vh .85vw;height:100%;float:left;overflow:hidden}
-.datepanel{width:16%;margin-right:1%;background:#203747}
-.clocks{width:22%;margin-right:1%}
-.weather{width:60%;background:#18384b}
+.datepanel{width:16%;margin-right:1%;background:#203747;padding:.7vh .65vw;position:relative;border-top: .65vh solid #b64b50}
+.clocks{width:16%;margin-right:1%}
+.weather{width:66%;background:#18384b}
 h2{font-size:2vh;color:#c0d9e5;letter-spacing:.04em;margin:0 0 .7vh 0;white-space:nowrap}
-.dateBig{font-size:3.4vh;font-weight:bold;line-height:1.35;margin-top:2.0vh}
-.dateMonthDay{margin-top:.1vh}.weekday{font-size:2.3vh;color:#83d1d3;margin-top:1.1vh;font-weight:bold}
-.dateSmall{font-size:1.7vh;color:#a9bdc8;margin-top:1vh}
-.clockgrid{height:82%;overflow:hidden}
-.clock{float:left;width:33.333%;height:100%;padding:1.5vh .3vw 0;border-right:1px solid #3a5260;overflow:hidden}
+.dateBig{font-size:3.0vh;font-weight:bold;line-height:1.2;margin-top:.6vh}
+.dateMonthDay{margin-top:.1vh}.weekday{font-size:2.0vh;color:#83d1d3;margin-top:.7vh;font-weight:bold}
+.dateSmall{font-size:1.35vh;color:#a9bdc8;margin-top:.6vh}
+.clockgrid{height:84%;overflow:hidden;padding:.4vh .25vw}
+.clock{height:33.333%;width:100%;padding:.35vh .2vw;border-right:0;border-bottom:1px solid #3a5260;overflow:hidden;white-space:nowrap}
 .clock:last-child{border:0}
-.clockname{font-size:1.55vh;color:#d0e0e8;white-space:nowrap}
-.clocktime{font-size:3.1vh;font-weight:bold;margin:2.0vh 0 .8vh;white-space:nowrap}
-.clockdate{font-size:1.05vh;color:#9db2bd;white-space:nowrap}
+.clockname{display:inline-block;width:43%;font-size:1.35vh;color:#d0e0e8;white-space:nowrap;vertical-align:middle}
+.clocktime{display:inline-block;width:55%;font-size:2.15vh;font-weight:bold;margin:0;white-space:nowrap;vertical-align:middle}
+.clockdate{display:none}
 .weatherTop{height:34%;overflow:hidden;border-bottom:1px solid #42616f;padding-bottom:.4vh}
 .weatherIcon{float:left;width:15%;font-size:6vh;text-align:center;padding-top:.5vh}
 .weatherInfo{float:left;width:85%}
 .temp{font-size:4vh;font-weight:bold;line-height:1}
 .desc{font-size:1.8vh;margin-top:.5vh;white-space:nowrap}
 .extra{font-size:1.45vh;color:#c3d2da;margin-top:.5vh;white-space:nowrap}
-.forecasts{height:64%;overflow:hidden;padding-top:.5vh}
-.forecastTitle{font-size:1.25vh;color:#a9c6d4;margin-bottom:.25vh}
+.forecasts{height:64%;overflow:hidden;padding:.8vh .65vw .35vh}
+.forecastTitle{font-size:1.25vh;color:#a9c6d4;margin:.15vh 0 .6vh}
 .hourly,.daily{width:100%;overflow:hidden}
-.forecastItem{float:left;text-align:center;color:#e8f1f5;overflow:hidden}
-.hourly .forecastItem{width:25%}
-.daily .forecastItem{width:14.285%}
+.forecastItem{float:left;text-align:center;color:#e8f1f5;overflow:hidden;padding:.35vh .2vw}
+.hourly .forecastItem{width:25%;}
+.daily .forecastItem{width:14.285%;}
 .forecastTime{font-size:1.3vh;color:#a9bdc8;white-space:nowrap}
 .forecastIcon{font-size:2.2vh;line-height:1.15}
 .forecastTemp{font-size:1.35vh;font-weight:bold;white-space:nowrap}
@@ -106,7 +106,7 @@ h2{font-size:2vh;color:#c0d9e5;letter-spacing:.04em;margin:0 0 .7vh 0;white-spac
    <div class="newscol"><div class="coltitle">🌍 國際各地</div><div class="items" id="worldNews"><div class="story">正在載入新聞…</div></div></div>
   </div>
  </div>
- <div class="footer"><span class="update">最後更新：<span id="updated">等待更新</span>　｜　家庭資訊中心 v1.5.3</span></div>
+ <div class="footer"><span class="update">最後更新：<span id="updated">等待更新</span>　｜　家庭資訊中心 v1.5.4</span></div>
  <div id="message"></div>
 </div>
 <script type="text/javascript">
@@ -153,7 +153,7 @@ h2{font-size:2vh;color:#c0d9e5;letter-spacing:.04em;margin:0 0 .7vh 0;white-spac
  var feeds=[
   {name:'BBC 英國',url:'https://feeds.bbci.co.uk/news/uk/rss.xml',target:'ukNews'},
   {name:'The Guardian 英國',url:'https://www.theguardian.com/uk-news/rss',target:'ukNews'},
-  {name:'RTHK 香港本地',url:'https://rthk.hk/rthk/news/rss/e_expressnews_elocal.xml',target:'hkNews'},
+  {name:'Now 新聞',url:'https://rsshub.app/now/news/local',target:'hkNews'},
   {name:'SCMP 香港',url:'https://www.scmp.com/rss/91/feed/',target:'hkNews'},
   {name:'BBC 國際',url:'https://feeds.bbci.co.uk/news/world/rss.xml',target:'worldNews'},
   {name:'Al Jazeera 國際',url:'https://www.aljazeera.com/xml/rss/all.xml',target:'worldNews'}

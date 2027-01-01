@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="資訊中心">
-<title>家庭資訊中心 v1.8.3｜內距優化</title>
+<title>家庭資訊中心 v1.8.4｜內距優化</title>
 <style>
 html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#0b1720;color:#f2f6f8;font-family:Arial,"Helvetica Neue",sans-serif}
 *{-webkit-box-sizing:border-box;box-sizing:border-box}
@@ -26,10 +26,10 @@ body{padding:1.4vh 1.4vw}
 .clocks{width:100%;height:55.6%;padding:1.2vh 1.1vw;background:#192d3a}
 .clocks h2{font-size:1.8vh;margin-bottom:.4vh}
 .clockgrid{height:83%;overflow:hidden;padding:.1vh .1vw}
-.clock{height:33.333%;width:100%;padding:.45vh .45vw;border-bottom:1px solid #496271;overflow:hidden;white-space:nowrap}
+.clock{height:33.333%;width:100%;padding:.45vh .65vw;border-bottom:1px solid #496271;overflow:hidden;white-space:nowrap;display:flex;align-items:center;justify-content:space-between;box-sizing:border-box}
 .clock:last-child{border:0}
-.clockname{display:inline-block;width:39%;font-size:1.35vh;color:#d0e0e8;white-space:nowrap;vertical-align:middle}
-.clocktime{display:inline-block;width:57%;font-size:2.15vh;font-weight:bold;white-space:nowrap;vertical-align:middle}
+.clockname{display:block;width:42%;font-size:1.35vh;color:#d0e0e8;white-space:nowrap;vertical-align:middle;text-align:center}
+.clocktime{display:block;width:55%;font-size:2.15vh;font-weight:bold;white-space:nowrap;vertical-align:middle;text-align:center}
 .clockdate{display:none}
 .arsenalRail{float:left;width:27%;height:100%;margin-right:1.2%;padding:1.2vh 1vw;background:#202d3b;border-left:.55vw solid #d71920}
 .arsenalRail h2{font-size:2.15vh;white-space:normal;line-height:1.2;margin-bottom:1vh}
@@ -117,7 +117,7 @@ body{padding:1.4vh 1.4vw}
 .forecastItem{min-height:0}
 .newshead{padding-left:.15vw}
 
-/* v1.8.3: legibility pass - typography only, no panel/grid geometry changes */
+/* v1.8.4: legibility pass - typography only, no panel/grid geometry changes */
 .datepanel h2{font-size:2.15vh}
 .dateGregorian{font-size:2.65vh;line-height:1.18}
 .dateLunar{font-size:1.55vh}
@@ -156,6 +156,35 @@ body{padding:1.4vh 1.4vw}
  .forecastTitle{font-size:1.55vh}.forecastTime{font-size:1.35vh}
  .forecastTemp{font-size:1.5vh}.forecastRain{font-size:1.15vh}
  .coltitle{font-size:1.8vh}.headline{font-size:1.65vh}.meta{font-size:1.05vh}
+}
+
+
+/* v1.8.4: centered clocks, compact top-four table, centered forecast cards */
+.clock{align-items:center;justify-content:space-around}
+.clockname{width:43%;text-align:center}
+.clocktime{width:43%;text-align:center;font-size:2.55vh}
+.arsenalMatch{padding:.8vh .4vw}
+.arsenalLabel{font-size:1.75vh;line-height:1.3}
+.matchLine{font-size:1.65vh;line-height:1.45;padding-top:.45vh;white-space:normal;overflow-wrap:anywhere}
+.matchLine small{font-size:1.2vh}
+.arsenalTable{font-size:1.55vh;line-height:1.5}
+.arsenalTable table{width:100%;font-size:1.5vh}
+.forecasts{display:flex;flex-direction:column;justify-content:space-evenly;box-sizing:border-box;padding:.35vh .25vw}
+.forecastTitle{text-align:center;margin:.15vh 0 .35vh}
+.hourly,.daily{display:flex;align-items:stretch;justify-content:space-between;gap:.35vw;box-sizing:border-box;margin:0 0 .35vh}
+.hourly .forecastItem{flex:1 1 0;width:auto;margin:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;box-sizing:border-box;padding:.45vh .25vw}
+.daily .forecastItem{flex:1 1 0;width:auto;margin:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;box-sizing:border-box;padding:.45vh .18vw;min-width:0}
+.forecastTime,.forecastTemp,.forecastRain{max-width:100%;text-align:center;white-space:normal;line-height:1.2}
+.forecastTime{font-size:1.45vh}
+.forecastTemp{font-size:1.6vh}
+.forecastRain{font-size:1.15vh;overflow-wrap:anywhere}
+@media (max-height:650px){
+ .clocktime{font-size:2.15vh}
+ .matchLine{font-size:1.35vh}
+ .arsenalLabel{font-size:1.45vh}
+ .forecastTime{font-size:1.2vh}
+ .forecastTemp{font-size:1.35vh}
+ .forecastRain{font-size:1.0vh}
 }
 
 </style>
@@ -216,7 +245,7 @@ body{padding:1.4vh 1.4vw}
    <div class="newscol"><div class="coltitle">🌍 國際各地</div><div class="items" id="worldNews"><div class="story">正在載入新聞…</div></div></div>
   </div>
  </div>
- <div class="footer"><span class="update">最後更新：<span id="updated">頁面已啟動</span>　<button type="button" onclick="window.dashboardRefresh && window.dashboardRefresh()">手動重新整理</button>　｜　家庭資訊中心 v1.8.3｜內距優化</span></div>
+ <div class="footer"><span class="update">最後更新：<span id="updated">頁面已啟動</span>　<button type="button" onclick="window.dashboardRefresh && window.dashboardRefresh()">手動重新整理</button>　｜　家庭資訊中心 v1.8.4｜內距優化</span></div>
  <div id="message"></div><div id="diagnosticStatus" class="diagnosticStatus">診斷：JavaScript 正在啟動…</div>
 </div>
 <script type="text/javascript">
@@ -442,7 +471,7 @@ body{padding:1.4vh 1.4vw}
     if(!entries.length&&j.standings&&j.standings.entries)entries=j.standings.entries;
     if(!entries.length)throw new Error('排名資料為空');
     entries.sort(function(x,y){return Number(statValue(x,['rank','playoffSeed']))-Number(statValue(y,['rank','playoffSeed']));});
-    for(i=0;i<entries.length;i++){
+    for(i=0;i<Math.min(4,entries.length);i++){
      e=entries[i];var team=e.team||{},name=team.displayName||team.name||'球隊';
      var id=String(team.id||''),arsenal=(id==='359'||/arsenal/i.test(name));name=teamZh(name);
      html+='<tr'+(arsenal?' class="arsenalRow"':'')+'><td>'+safeText(statValue(e,['rank','playoffSeed']))+'</td><td>'+safeText(name)+'</td><td>'+safeText(statValue(e,['gamesPlayed','played']))+'</td><td>'+safeText(statValue(e,['pointDifferential','goalDifference','differential']))+'</td><td>'+safeText(statValue(e,['points']))+'</td></tr>';
